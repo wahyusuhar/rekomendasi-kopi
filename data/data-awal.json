@@ -1,0 +1,67 @@
+{
+  "_keterangan": "Data asli dari Form A dan Form B barista (4 Desember 2026, 1 penilai). Tanda '-' pada metode seduh di form berarti sama dengan baris di atasnya. Jangan menambah data karangan.",
+  "penilai": [
+    {
+      "nama": "Penilai 1",
+      "kedai": null,
+      "jabatan": "Barista",
+      "pengalaman_tahun": null,
+      "sertifikasi": null,
+      "tanggal_penilaian": null,
+      "_catatan": "Identitas lengkap belum diterima dari Nadya, lengkapi lewat admin"
+    }
+  ],
+  "kopi": [
+    { "nama": "Arabika Ijen", "jenis_asal": "Arabika Ijen", "metode_seduh": "Saring / Tubruk", "catatan": null,
+      "nilai": { "acidity": 3, "bitterness": 2, "sweetness": 3, "body": 2, "aroma": 3, "aftertaste": 2 } },
+    { "nama": "Arabika Gayo", "jenis_asal": "Arabika Gayo", "metode_seduh": "Saring / Tubruk", "catatan": null,
+      "nilai": { "acidity": 3, "bitterness": 2, "sweetness": 5, "body": 3, "aroma": 5, "aftertaste": 5 } },
+    { "nama": "Arabika Gayo SW", "jenis_asal": "Arabika Gayo SW", "metode_seduh": "Saring / Tubruk", "catatan": "Arti SW belum dikonfirmasi ke barista",
+      "nilai": { "acidity": 5, "bitterness": 1, "sweetness": 3, "body": 1, "aroma": 2, "aftertaste": 5 } },
+    { "nama": "Arabika Gayo FW", "jenis_asal": "Arabika Gayo FW", "metode_seduh": "Saring / Tubruk", "catatan": "Balance. Arti FW belum dikonfirmasi ke barista",
+      "nilai": { "acidity": 3, "bitterness": 3, "sweetness": 3, "body": 3, "aroma": 3, "aftertaste": 4 } },
+    { "nama": "Robusta", "jenis_asal": "Robusta Kaliwiro", "metode_seduh": "Saring / Tubruk", "catatan": null,
+      "nilai": { "acidity": 1, "bitterness": 3, "sweetness": 3, "body": 5, "aroma": 3, "aftertaste": 5 } },
+    { "nama": "Liberika", "jenis_asal": "Liberika Temanggung", "metode_seduh": "Saring / Tubruk", "catatan": null,
+      "nilai": { "acidity": 2, "bitterness": 3, "sweetness": 5, "body": 4, "aroma": 4, "aftertaste": 3 } },
+    { "nama": "Blend", "jenis_asal": "Arabika Ijen Gayo + Robusta Kaliwiro", "metode_seduh": "Espresso base", "catatan": "Balance",
+      "nilai": { "acidity": 3, "bitterness": 4, "sweetness": 3, "body": 4, "aroma": 3, "aftertaste": 5 } }
+  ],
+  "segmen": [
+    { "nama": "Strong", "gambaran": "Menyukai kopi yang kuat, pahit, dan kental (mis. espresso, kopi tubruk).",
+      "atribut_penentu": ["bitterness", "body"], "penyajian_terkait": ["kopi_hitam", "espresso"], "prioritas": 1,
+      "kepentingan": { "acidity": 3, "bitterness": 5, "sweetness": 2, "body": 5, "aroma": 2, "aftertaste": 4 } },
+    { "nama": "Fruity", "gambaran": "Menyukai kopi yang segar, asam buah, dan beraroma (mis. manual brew arabika).",
+      "atribut_penentu": ["acidity", "aroma"], "penyajian_terkait": ["manual_brew"], "prioritas": 2,
+      "kepentingan": { "acidity": 5, "bitterness": 3, "sweetness": 3, "body": 4, "aroma": 4, "aftertaste": 4 } },
+    { "nama": "Sweet / Milky", "gambaran": "Menyukai kopi yang manis dan lembut (mis. kopi susu, latte).",
+      "atribut_penentu": ["sweetness"], "penyajian_terkait": ["kopi_susu"], "prioritas": 3,
+      "kepentingan": { "acidity": 2, "bitterness": 2, "sweetness": 5, "body": 1, "aroma": 1, "aftertaste": 4 } }
+  ],
+  "kuesioner_1_bagian_a": {
+    "_status": "Draf, menunggu persetujuan dosen",
+    "A2_usia": ["17–20", "21–25", "26–30", "31–40", "> 40"],
+    "A3_jenis_kelamin": ["Laki-laki", "Perempuan"],
+    "A4_pekerjaan": ["Pelajar/Mahasiswa", "Karyawan", "Wiraswasta", "Lainnya"],
+    "A5_frekuensi": ["Jarang (< 1x seminggu)", "1–3x seminggu", "4–6x seminggu", "Setiap hari"],
+    "A6_penyajian_favorit": { "kopi_hitam": "Kopi hitam (tubruk/americano)", "espresso": "Espresso", "manual_brew": "Manual brew", "kopi_susu": "Kopi susu / latte", "lainnya": "Lainnya" },
+    "A7_jenis_biji": ["Arabika", "Robusta", "Tidak tahu", "Tidak ada preferensi"]
+  },
+  "kuesioner_2": {
+    "_status": "Draf, menunggu persetujuan dosen",
+    "skala": { "1": "Sangat Tidak Setuju", "2": "Tidak Setuju", "3": "Netral", "4": "Setuju", "5": "Sangat Setuju" },
+    "butir": [
+      { "kode": "K1", "aspek": "Kesesuaian rekomendasi", "pernyataan": "Kopi yang direkomendasikan sistem sesuai dengan selera rasa saya." },
+      { "kode": "K2", "aspek": "Kesesuaian rekomendasi", "pernyataan": "Rasa kopi yang saya coba sesuai dengan profil rasa yang ditampilkan sistem." },
+      { "kode": "K3", "aspek": "Kesesuaian rekomendasi", "pernyataan": "Urutan rekomendasi sudah tepat (kopi teratas adalah yang paling cocok bagi saya)." },
+      { "kode": "K4", "aspek": "Manfaat", "pernyataan": "Sistem membantu saya memilih kopi dengan lebih mudah." },
+      { "kode": "K5", "aspek": "Manfaat", "pernyataan": "Saya menemukan kopi baru yang cocok dengan selera saya melalui sistem ini." },
+      { "kode": "K6", "aspek": "Kemudahan penggunaan", "pernyataan": "Pertanyaan pada kuesioner preferensi mudah dipahami." },
+      { "kode": "K7", "aspek": "Kemudahan penggunaan", "pernyataan": "Sistem mudah digunakan." },
+      { "kode": "K8", "aspek": "Tampilan", "pernyataan": "Tampilan hasil rekomendasi jelas dan mudah dipahami." },
+      { "kode": "K9", "aspek": "Kepuasan keseluruhan", "pernyataan": "Secara keseluruhan saya puas dengan hasil rekomendasi sistem." },
+      { "kode": "K10", "aspek": "Kepuasan keseluruhan", "pernyataan": "Saya bersedia menggunakan sistem ini lagi untuk memilih kopi." }
+    ]
+  },
+  "pengaturan": { "top_n": 3, "precision_at_k": false }
+}
