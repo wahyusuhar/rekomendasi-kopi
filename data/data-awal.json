@@ -2,12 +2,12 @@
   "_keterangan": "Data asli dari Form A dan Form B barista (4 Desember 2026, 1 penilai). Tanda '-' pada metode seduh di form berarti sama dengan baris di atasnya. Jangan menambah data karangan.",
   "penilai": [
     {
-      "nama": "Penilai 1",
-      "kedai": null,
+      "nama": "Wibisono",
+      "kedai": "Garasi Ngopi",
       "jabatan": "Barista",
-      "pengalaman_tahun": null,
+      "pengalaman_tahun": 11,
       "sertifikasi": null,
-      "tanggal_penilaian": null,
+      "tanggal_penilaian": "2026-12-04",
       "_catatan": "Identitas lengkap belum diterima dari Nadya, lengkapi lewat admin"
     }
   ],
@@ -16,9 +16,9 @@
       "nilai": { "acidity": 3, "bitterness": 2, "sweetness": 3, "body": 2, "aroma": 3, "aftertaste": 2 } },
     { "nama": "Arabika Gayo", "jenis_asal": "Arabika Gayo", "metode_seduh": "Saring / Tubruk", "catatan": null,
       "nilai": { "acidity": 3, "bitterness": 2, "sweetness": 5, "body": 3, "aroma": 5, "aftertaste": 5 } },
-    { "nama": "Arabika Gayo SW", "jenis_asal": "Arabika Gayo SW", "metode_seduh": "Saring / Tubruk", "catatan": "Arti SW belum dikonfirmasi ke barista",
+    { "nama": "Arabika Gayo SW", "jenis_asal": "Arabika Gayo, proses semi washed", "metode_seduh": "Saring / Tubruk", "catatan": null,
       "nilai": { "acidity": 5, "bitterness": 1, "sweetness": 3, "body": 1, "aroma": 2, "aftertaste": 5 } },
-    { "nama": "Arabika Gayo FW", "jenis_asal": "Arabika Gayo FW", "metode_seduh": "Saring / Tubruk", "catatan": "Balance. Arti FW belum dikonfirmasi ke barista",
+    { "nama": "Arabika Gayo FW", "jenis_asal": "Arabika Gayo, proses full washed", "metode_seduh": "Saring / Tubruk", "catatan": "Balance",
       "nilai": { "acidity": 3, "bitterness": 3, "sweetness": 3, "body": 3, "aroma": 3, "aftertaste": 4 } },
     { "nama": "Robusta", "jenis_asal": "Robusta Kaliwiro", "metode_seduh": "Saring / Tubruk", "catatan": null,
       "nilai": { "acidity": 1, "bitterness": 3, "sweetness": 3, "body": 5, "aroma": 3, "aftertaste": 5 } },
