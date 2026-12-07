@@ -207,6 +207,27 @@ class CoffeesTest extends TestCase
             ->assertSee('radarChart', false);
     }
 
+    public function test_radar_survives_modal_rerender_and_is_rekeyed_when_profile_changes(): void
+    {
+        $coffee = $this->makeCoffee('Gayo', [$this->makeRater('Penilai A')]);
+        $rating = $coffee->sensoryRatings()->sole();
+        $radarKey = function (string $html): string {
+            $this->assertMatchesRegularExpression('/wire:key="radar-[0-9a-f]{32}" wire:ignore x-data="radarChart/', $html);
+            preg_match('/wire:key="(radar-[0-9a-f]{32})"/', $html, $match);
+
+            return $match[1];
+        };
+
+        $component = Livewire::test(Show::class, ['coffee' => $coffee]);
+        $initial = $radarKey($component->html());
+
+        $component->call('editRating', $rating->id);
+        $this->assertSame($initial, $radarKey($component->html()), 'Membuka modal tidak mengganti grafik');
+
+        $component->set('aroma', $rating->aroma === 5 ? 4 : 5)->call('saveRating')->assertHasNoErrors();
+        $this->assertNotSame($initial, $radarKey($component->html()), 'Profil berubah, grafik dibuat ulang');
+    }
+
     public function test_respondent_notice_is_shown_when_respondents_exist(): void
     {
         $this->get(route('admin.coffees.index'))->assertDontSee('hanya berlaku untuk responden berikutnya');
