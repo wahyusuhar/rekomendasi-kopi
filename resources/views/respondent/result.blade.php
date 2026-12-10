@@ -1,119 +1,104 @@
 @use('App\Support\Format')
 
 @php
-    $attributeLabels = config('coffee.attributes');
+    $recommendations = $respondent->recommendations;
+    $top = $recommendations->first();
+    $others = $recommendations->slice(1);
+    $segmentName = $respondent->segment->name;
 @endphp
 
 <x-layouts::public title="Rekomendasi kopimu">
-    <x-progress :step="3" class="mx-auto max-w-3xl" />
+    <div class="mx-auto max-w-280 px-4 pt-6 pb-18 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+            <x-respondent-heading eyebrow="Langkah 3 dari 4" title="Rekomendasi untukmu" />
 
-    <x-respondent-card compact>
-        <x-respondent-heading lead="Rekomendasi" accent="kopimu" centered />
+            <dl class="flex overflow-hidden rounded-[12px] border border-night-line">
+                <div class="px-5.5 py-3.5">
+                    <dt class="text-xs text-night-muted">Tipe seleramu</dt>
+                    <dd class="mt-0.5 text-xl font-extrabold text-night-caramel">{{ $segmentName }}</dd>
+                </div>
+                <div class="border-l border-night-line px-5.5 py-3.5">
+                    <dt class="text-xs text-night-muted">Kode responden</dt>
+                    <dd class="mt-0.5 text-xl font-extrabold tabular-nums">{{ $respondent->code }}</dd>
+                </div>
+            </dl>
+        </div>
 
-        <section class="mt-6 rounded-lg border-2 border-dashed border-coffee/40 bg-cream px-4 py-5 text-center">
-            <p class="text-sm text-muted">Kode respondenmu</p>
-            <p class="mt-1 text-4xl font-bold tracking-wide text-coffee tabular-nums">{{ $respondent->code }}</p>
-            <p class="mx-auto mt-3 max-w-sm text-sm text-espresso">
-                Simpan atau screenshot kode ini. Kamu butuh kode ini dan inisial <strong>{{ $respondent->initials }}</strong>
-                untuk membuka hasil lagi dan mengisi kuesioner kepuasan nanti.
-            </p>
-        </section>
+        <p class="mt-3 text-[15px] leading-[1.55] text-night-photo">
+            {{ $respondent->segment_reason }}
+            Simpan kode <strong class="text-night-text">{{ $respondent->code }}</strong> dan inisial
+            <strong class="text-night-text">{{ $respondent->initials }}</strong> untuk membuka hasil lagi dan mengisi kuesioner kepuasan nanti.
+        </p>
 
-        <section class="mt-6">
-            <p class="text-sm text-muted">Seleramu termasuk</p>
-            <p class="text-xl font-semibold text-espresso">{{ $respondent->segment->name }}</p>
-            <p class="mt-1 text-base text-espresso">{{ $respondent->segment_reason }}</p>
-        </section>
+        <h2 class="sr-only">{{ $recommendations->count() }} kopi yang paling cocok untukmu</h2>
 
-        <h2 class="mt-8 text-lg font-semibold text-espresso">
-            {{ $respondent->recommendations->count() }} kopi yang paling cocok untukmu
-        </h2>
-
-        <ol class="mt-4 space-y-5">
-            @foreach ($respondent->recommendations as $recommendation)
-                @php
-                    $coffee = $recommendation->coffee;
-                    $detail = $recommendation->calculation_detail;
-                @endphp
-                <li class="rounded-lg border border-line bg-surface">
-                    <div class="flex gap-4 p-4 sm:p-5">
-                        <div class="flex flex-col items-center gap-2">
-                            <span class="text-sm font-semibold text-muted tabular-nums">#{{ $recommendation->rank }}</span>
-                            <x-coffee-photo :coffee="$coffee" class="size-16 text-xl" />
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <h3 class="font-display text-xl leading-snug font-semibold text-espresso">{{ $coffee->name }}</h3>
-                            <p class="text-sm text-muted">{{ $coffee->bean_origin }} · {{ $coffee->brew_method }}</p>
-                            <p class="mt-2">
-                                <span class="text-2xl font-semibold text-coffee tabular-nums">{{ Format::decimal($recommendation->similarity * 100, 1) }}%</span>
-                                <span class="text-sm text-muted">cocok dengan seleramu</span>
-                            </p>
-                        </div>
+        @if ($top)
+            <article class="mt-7 grid overflow-hidden rounded-[20px] border border-night-line bg-night-surface md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+                <div class="relative min-h-80 md:min-h-115">
+                    <x-coffee-photo :coffee="$top->coffee" tone="night" class="absolute inset-0 size-full text-6xl" />
+                    <div aria-hidden="true" class="night-shade-bottom absolute inset-0"></div>
+                    <div class="absolute inset-x-5 bottom-6 sm:inset-x-7">
+                        <p class="text-sm text-night-photo">Pilihan {{ $top->rank }}</p>
+                        <h3 class="mt-1 text-[28px] leading-tight font-extrabold sm:text-[32px]">{{ $top->coffee->name }}</h3>
+                        <p class="mt-0.5 text-sm text-night-photo">{{ $top->coffee->bean_origin }} · {{ $top->coffee->brew_method }}</p>
                     </div>
+                </div>
 
-                    <div class="border-t border-line px-2 py-4 sm:px-5">
-                        <x-radar-chart class="h-64 sm:h-72" label="Seleramu dibanding profil rasa {{ $coffee->name }}" :datasets="[
-                            ['label' => 'Seleramu', 'data' => array_values($detail['a']), 'color' => 'coffee'],
-                            ['label' => 'Profil kopi', 'data' => array_values($detail['b']), 'color' => 'leaf'],
-                        ]" />
-                    </div>
-
-                    <div x-data="{ open: false }" class="border-t border-line">
-                        <button type="button" @click="open = !open" :aria-expanded="open"
-                            class="flex min-h-11 w-full items-center px-4 py-3 text-left text-sm font-semibold text-coffee underline-offset-2 hover:underline sm:px-5"
-                            x-text="open ? 'Tutup cara menghitung' : 'Lihat cara menghitung'">Lihat cara menghitung</button>
-                        <div x-show="open" x-cloak class="space-y-3 px-4 pb-5 text-sm sm:px-5">
-                            <p class="text-muted">
-                                Skor dihitung dengan <em>Weighted Cosine Similarity</em> antara vektor seleramu (a) dan profil kopi (b),
-                                memakai bobot segmen {{ $respondent->segment->name }} (w):
-                                sim = Σ(w·a·b) / (√Σ(w·a²) · √Σ(w·b²)).
-                            </p>
-                            <x-table>
-                                <x-slot:head>
-                                    <th>Atribut</th>
-                                    <th class="text-right">a</th>
-                                    <th class="text-right">b</th>
-                                    <th class="text-right">w</th>
-                                    <th class="text-right">w·a·b</th>
-                                </x-slot:head>
-                                @foreach ($attributeLabels as $attribute => $label)
-                                    <tr>
-                                        <td>{{ $label }}</td>
-                                        <td class="text-right tabular-nums">{{ $detail['a'][$attribute] }}</td>
-                                        <td class="text-right tabular-nums">{{ Format::decimal($detail['b'][$attribute]) }}</td>
-                                        <td class="text-right tabular-nums">{{ Format::decimal($detail['w'][$attribute], 4) }}</td>
-                                        <td class="text-right tabular-nums">{{ Format::decimal($detail['terms'][$attribute], 4) }}</td>
-                                    </tr>
-                                @endforeach
-                            </x-table>
-                            <dl class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 tabular-nums">
-                                <dt class="text-muted">Pembilang Σ(w·a·b)</dt>
-                                <dd class="text-right">{{ Format::decimal($detail['numerator'], 4) }}</dd>
-                                <dt class="text-muted">√Σ(w·a²)</dt>
-                                <dd class="text-right">{{ Format::decimal($detail['root_a'], 4) }}</dd>
-                                <dt class="text-muted">√Σ(w·b²)</dt>
-                                <dd class="text-right">{{ Format::decimal($detail['root_b'], 4) }}</dd>
-                                <dt class="text-muted">Penyebut</dt>
-                                <dd class="text-right">{{ Format::decimal($detail['denominator'], 4) }}</dd>
-                                <dt class="font-semibold text-espresso">Hasil</dt>
-                                <dd class="text-right font-semibold text-espresso">{{ Format::decimal($detail['similarity'], 4) }}</dd>
-                            </dl>
-                        </div>
-                    </div>
-                </li>
-            @endforeach
-        </ol>
-
-        @if ($hasAnsweredSatisfaction)
-            <x-alert :icon="false" class="mt-8">Kuesioner kepuasanmu sudah terkirim. Terima kasih!</x-alert>
-        @else
-            <p class="mt-8 text-base text-espresso">Sudah mencicipi kopi pilihanmu? Ceritakan pendapatmu lewat kuesioner singkat.</p>
+                <div class="min-w-0 px-5 py-7 sm:px-8">
+                    <p class="text-[40px] font-extrabold tracking-[-0.02em] text-night-caramel tabular-nums sm:text-5xl">
+                        {{ Format::decimal($top->similarity * 100, 1) }}%
+                        <span class="text-base font-medium tracking-normal text-night-muted">cocok</span>
+                    </p>
+                    <x-respondent-taste-bars :detail="$top->calculation_detail" class="mt-3.5" />
+                    <x-respondent-calculation :detail="$top->calculation_detail" :segment="$segmentName" class="mt-4" />
+                </div>
+            </article>
         @endif
 
-        @unless ($hasAnsweredSatisfaction)
-            <x-slot:footer>
-                <x-button size="lg" :href="route('respondent.satisfaction')" class="flex-1 md:flex-none">Saya sudah mencoba kopinya</x-button>
-            </x-slot:footer>
-        @endunless
-    </x-respondent-card>
+        @if ($others->isNotEmpty())
+            <ol class="mt-3 border-t border-night-line">
+                @foreach ($others as $recommendation)
+                    <li class="border-b border-night-line">
+                        <details class="group">
+                            <summary class="flex cursor-pointer list-none items-center gap-4 py-5 sm:gap-5 [&::-webkit-details-marker]:hidden">
+                                <span class="w-6 shrink-0 text-[22px] font-extrabold text-night-muted tabular-nums sm:w-7">
+                                    <span class="sr-only">Pilihan</span> {{ $recommendation->rank }}
+                                </span>
+                                <x-coffee-photo :coffee="$recommendation->coffee" tone="night" class="size-14 rounded-[10px] text-lg sm:size-18" />
+                                <span class="min-w-0 flex-1">
+                                    <span class="block text-lg font-bold">{{ $recommendation->coffee->name }}</span>
+                                    <span class="mt-0.5 block text-sm text-night-muted">{{ $recommendation->coffee->bean_origin }} · {{ $recommendation->coffee->brew_method }}</span>
+                                    <span class="mt-1 block text-sm font-semibold text-night-muted underline underline-offset-4 sm:hidden">
+                                        <span class="group-open:hidden">Lihat perbandingan rasa</span>
+                                        <span class="hidden group-open:inline">Tutup perbandingan rasa</span>
+                                    </span>
+                                </span>
+                                <span class="hidden text-sm font-semibold text-night-muted underline underline-offset-4 group-hover:text-night-text sm:inline">
+                                    <span class="group-open:hidden">Lihat perbandingan rasa</span>
+                                    <span class="hidden group-open:inline">Tutup perbandingan rasa</span>
+                                </span>
+                                <span class="shrink-0 text-right text-xl font-extrabold text-night-caramel tabular-nums sm:w-30 sm:text-2xl">
+                                    {{ Format::decimal($recommendation->similarity * 100, 1) }}%
+                                </span>
+                            </summary>
+
+                            <div class="grid gap-5 pb-6 md:grid-cols-2 md:gap-8 md:pl-12">
+                                <x-respondent-taste-bars :detail="$recommendation->calculation_detail" />
+                                <x-respondent-calculation :detail="$recommendation->calculation_detail" :segment="$segmentName" class="self-start" />
+                            </div>
+                        </details>
+                    </li>
+                @endforeach
+            </ol>
+        @endif
+
+        @if ($hasAnsweredSatisfaction)
+            <x-respondent-alert class="mt-9">Kuesioner kepuasanmu sudah terkirim. Terima kasih!</x-respondent-alert>
+        @else
+            <x-respondent-actions>
+                <span class="text-sm text-night-muted">Isi setelah mencicipi salah satu kopinya.</span>
+                <x-respondent-button :href="route('respondent.satisfaction')">Isi kuesioner kepuasan</x-respondent-button>
+            </x-respondent-actions>
+        @endif
+    </div>
 </x-layouts::public>
