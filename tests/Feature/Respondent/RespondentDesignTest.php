@@ -82,6 +82,34 @@ class RespondentDesignTest extends TestCase
         $this->assertRespondentDesign($html, 'respondent.thanks', null);
     }
 
+    public function test_result_and_satisfaction_menus_stay_locked_until_the_questionnaire_is_finished(): void
+    {
+        $resultLink = 'href="'.route('respondent.result').'"';
+        $satisfactionLink = 'href="'.route('respondent.satisfaction').'"';
+
+        RespondentSession::putDraft('profile', $this->profileAnswers());
+
+        foreach (['home', 'respondent.profile', 'respondent.taste', 'respondent.resume'] as $route) {
+            $html = $this->get(route($route))->assertOk()->getContent();
+
+            $this->assertStringNotContainsString($resultLink, $html, "Menu Hasil terkunci di {$route}");
+            $this->assertStringNotContainsString($satisfactionLink, $html, "Menu Kepuasan terkunci di {$route}");
+            $this->assertSame(4, substr_count($html, 'aria-disabled="true"'), "Dua menu terkunci (desktop dan HP) di {$route}");
+            $this->assertStringContainsString('href="'.route('respondent.profile').'"', $html);
+        }
+
+        RespondentSession::enter(app(RecommendationService::class)->createForRespondent($this->profileAnswers() + $this->scores()));
+
+        foreach (['home', 'respondent.profile', 'respondent.result', 'respondent.satisfaction'] as $route) {
+            $html = $this->get(route($route))->assertOk()->getContent();
+
+            $this->assertStringContainsString($resultLink, $html, "Menu Hasil terbuka di {$route}");
+            $this->assertStringContainsString($satisfactionLink, $html, "Menu Kepuasan terbuka di {$route}");
+            $this->assertStringContainsString('href="'.route('home').'"', $html);
+            $this->assertStringNotContainsString('aria-disabled="true"', $html, $route);
+        }
+    }
+
     public function test_profile_uses_segmented_choices_and_a_radio_list_for_serving(): void
     {
         $html = $this->get(route('respondent.profile'))->assertOk()
