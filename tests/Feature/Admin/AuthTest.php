@@ -75,7 +75,7 @@ class AuthTest extends TestCase
     {
         $this->actingAs(User::factory()->create())
             ->post('/admin/logout')
-            ->assertRedirect('/admin/login');
+            ->assertRedirect(route('home'));
 
         $this->assertGuest();
     }
