@@ -67,11 +67,14 @@ class ProfileStep extends Component
         ];
     }
 
-    public function startOver(): void
+    public function startOver()
     {
         RespondentSession::leave();
         RespondentSession::forgetDraft();
         $this->reset();
+
+        // Muat ulang halaman agar navbar (di layout) ikut mengunci lagi menu Hasil dan Kepuasan.
+        return $this->redirectRoute('respondent.profile');
     }
 
     public function next()

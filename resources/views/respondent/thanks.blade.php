@@ -10,15 +10,26 @@
                     <dd class="mt-0.5 text-xl font-extrabold tabular-nums">{{ $respondent->code }}</dd>
                 </div>
             </dl>
+            <p class="mt-4 max-w-160 text-[15px] leading-[1.55] text-night-photo">
+                Perangkat ini dipakai bergantian? Tekan <strong class="text-night-text">Mulai untuk responden baru</strong> agar orang
+                berikutnya mulai dari awal. Hasilmu tetap tersimpan dan bisa dibuka lagi dengan kode di atas.
+            </p>
         @endif
 
         <x-respondent-actions class="border-t border-night-line pt-7">
             <x-slot:back>
-                @if ($respondent)
-                    <x-respondent-button variant="link" :href="route('respondent.result')">Lihat hasilku lagi</x-respondent-button>
-                @endif
+                <span class="flex flex-wrap gap-x-6">
+                    @if ($respondent)
+                        <x-respondent-button variant="link" :href="route('respondent.result')">Lihat hasilku lagi</x-respondent-button>
+                    @endif
+                    <x-respondent-button variant="link" :href="route('home')">Ke beranda</x-respondent-button>
+                </span>
             </x-slot:back>
-            <x-respondent-button :href="route('home')">Ke beranda</x-respondent-button>
+            @if ($respondent)
+                <x-respondent-restart />
+            @else
+                <x-respondent-button :href="route('respondent.profile')">Mulai kuesioner</x-respondent-button>
+            @endif
         </x-respondent-actions>
     </div>
 </x-layouts::public>

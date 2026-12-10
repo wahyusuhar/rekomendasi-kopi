@@ -1,5 +1,6 @@
 @php
     $coffees = App\Models\Coffee::orderBy('name')->get();
+    $previous = App\Support\RespondentSession::respondent();
 @endphp
 
 <x-layouts::public :footer="false">
@@ -25,6 +26,19 @@
             </div>
         </div>
     </section>
+
+    @if ($previous)
+        <div class="mx-auto mt-6 max-w-280 px-4 sm:px-6">
+            <x-respondent-alert variant="warning" class="flex flex-wrap items-center justify-between gap-4">
+                <span>Di perangkat ini masih tersimpan hasil dengan kode <strong class="text-night-text">{{ $previous->code }}</strong>.
+                    Kalau kamu responden berikutnya, mulai sebagai responden baru.</span>
+                <span class="flex w-full flex-wrap items-center gap-x-5 gap-y-3 sm:w-auto">
+                    <a href="{{ route('respondent.result') }}" class="font-semibold text-night-caramel underline underline-offset-4">Lihat hasil itu</a>
+                    <x-respondent-restart />
+                </span>
+            </x-respondent-alert>
+        </div>
+    @endif
 
     @if ($coffees->isNotEmpty())
         <section class="mx-auto max-w-280 px-4 pt-14 pb-18 sm:px-6" aria-labelledby="coffee-list-title">

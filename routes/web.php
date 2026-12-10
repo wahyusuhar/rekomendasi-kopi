@@ -22,6 +22,7 @@ Route::get('hasil', [RespondentController::class, 'result'])->name('respondent.r
 Route::livewire('kuesioner/kepuasan', Respondent\Satisfaction::class)->name('respondent.satisfaction');
 Route::get('terima-kasih', [RespondentController::class, 'thanks'])->name('respondent.thanks');
 Route::livewire('lanjutkan', Respondent\Resume::class)->name('respondent.resume');
+Route::post('responden-baru', [RespondentController::class, 'restart'])->name('respondent.restart');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {

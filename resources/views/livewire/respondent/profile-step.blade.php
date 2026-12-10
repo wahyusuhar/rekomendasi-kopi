@@ -13,7 +13,7 @@
                 <span>Di perangkat ini sudah ada hasil dengan kode <strong class="text-night-text">{{ $previous->code }}</strong>.</span>
                 <span class="flex flex-wrap gap-x-4.5 gap-y-2 font-semibold">
                     <a href="{{ route('respondent.result') }}" class="text-night-caramel underline underline-offset-4">Lihat hasil itu</a>
-                    <button type="button" wire:click="startOver" class="text-night-text underline underline-offset-4">Saya responden baru</button>
+                    <button type="button" wire:click="startOver" class="text-night-text underline underline-offset-4">Mulai untuk responden baru</button>
                 </span>
             </x-respondent-alert>
         @endif

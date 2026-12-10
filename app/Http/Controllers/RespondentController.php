@@ -24,6 +24,18 @@ class RespondentController extends Controller
         ]);
     }
 
+    /**
+     * Perangkat dipakai bergantian di kedai: lepaskan responden dan draf di session ini agar orang berikutnya mulai dari awal.
+     * Data responden sebelumnya tetap tersimpan dan bisa dibuka lagi dengan kode + inisial.
+     */
+    public function restart(): RedirectResponse
+    {
+        RespondentSession::leave();
+        RespondentSession::forgetDraft();
+
+        return redirect()->route('respondent.profile');
+    }
+
     public function thanks(): View
     {
         return view('respondent.thanks', ['respondent' => RespondentSession::respondent()]);

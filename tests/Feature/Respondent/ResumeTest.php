@@ -102,8 +102,37 @@ class ResumeTest extends TestCase
 
         $this->get(route('respondent.profile'))->assertOk()->assertSee('R-001');
 
-        Livewire::test(ProfileStep::class)->call('startOver');
+        Livewire::test(ProfileStep::class)->call('startOver')->assertRedirect(route('respondent.profile'));
 
         $this->assertNull(RespondentSession::respondent());
+    }
+
+    public function test_thank_you_page_lets_the_next_respondent_start_fresh(): void
+    {
+        $respondent = $this->makeRespondent(Segment::sole(), 'R-001');
+        RespondentSession::enter($respondent);
+        RespondentSession::putDraft('profile', $this->profileAnswers());
+
+        $this->get(route('respondent.thanks'))->assertOk()
+            ->assertSee('action="'.route('respondent.restart').'"', false)
+            ->assertSee('Mulai untuk responden baru');
+        $this->get(route('home'))->assertOk()
+            ->assertSee('masih tersimpan hasil dengan kode')
+            ->assertSee('action="'.route('respondent.restart').'"', false);
+
+        $this->post(route('respondent.restart'))->assertRedirect(route('respondent.profile'));
+
+        $this->assertNull(RespondentSession::respondent());
+        $this->assertSame([], RespondentSession::draft('profile'));
+        $this->assertNotNull($respondent->fresh(), 'Data responden lama tetap tersimpan');
+
+        $this->get(route('home'))->assertOk()->assertDontSee('masih tersimpan hasil dengan kode');
+        $this->get(route('respondent.profile'))->assertOk()->assertDontSee('R-001');
+        $this->get(route('respondent.result'))->assertRedirect(route('respondent.resume'));
+    }
+
+    public function test_restart_only_accepts_post(): void
+    {
+        $this->get('/responden-baru')->assertStatus(405);
     }
 }
