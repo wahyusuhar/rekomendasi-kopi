@@ -1,4 +1,4 @@
-<x-layouts::public title="Masuk admin">
+<x-layouts::auth title="Masuk admin">
     <div class="mx-auto max-w-sm">
         <h1 class="font-display text-2xl font-semibold text-espresso">Masuk admin</h1>
         <p class="mt-2 text-sm text-muted">Khusus peneliti untuk mengelola data kopi dan melihat hasil kuesioner.</p>
@@ -28,4 +28,4 @@
             </form>
         </x-card>
     </div>
-</x-layouts::public>
+</x-layouts::auth>
