@@ -20,7 +20,9 @@ class AuthTest extends TestCase
         $this->get('/admin/login')
             ->assertOk()
             ->assertSee('Masuk admin')
-            ->assertSee('Kata sandi');
+            ->assertSee('Kata sandi')
+            ->assertSee('Tampilkan kata sandi')
+            ->assertSee('x-bind:type="show ? \'text\' : \'password\'"', false);
     }
 
     public function test_admin_can_log_in(): void

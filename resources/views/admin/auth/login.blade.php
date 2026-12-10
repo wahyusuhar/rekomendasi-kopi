@@ -15,7 +15,18 @@
 
                 <div>
                     <x-label for="password">Kata sandi</x-label>
-                    <x-input name="password" type="password" required autocomplete="current-password" />
+                    {{-- Tombol mata untuk menampilkan atau menyembunyikan kata sandi yang sedang diketik. --}}
+                    <div x-data="{ show: false }" class="relative">
+                        <x-input name="password" type="password" x-bind:type="show ? 'text' : 'password'" required
+                            autocomplete="current-password" class="pr-11" />
+                        <button type="button" @click="show = !show" x-bind:aria-pressed="show.toString()" aria-pressed="false"
+                            x-bind:aria-label="show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'" aria-label="Tampilkan kata sandi"
+                            x-bind:title="show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'" title="Tampilkan kata sandi"
+                            class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-muted hover:text-coffee">
+                            <x-lucide-eye x-show="!show" class="size-4" aria-hidden="true" />
+                            <x-lucide-eye-off x-show="show" x-cloak class="size-4" aria-hidden="true" />
+                        </button>
+                    </div>
                     <x-input-error for="password" />
                 </div>
 

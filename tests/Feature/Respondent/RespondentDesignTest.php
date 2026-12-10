@@ -168,7 +168,7 @@ class RespondentDesignTest extends TestCase
         $html = $this->get(route('admin.login'))->assertOk()->getContent();
 
         $this->assertStringNotContainsString('data-theme="night"', $html);
-        $this->assertSame(2, substr_count($html, '<svg'));
+        $this->assertSame(2, substr_count($html, 'preserveAspectRatio="none"'), 'Dua hiasan gelombang');
     }
 
     public function test_steam_animation_respects_reduced_motion(): void
