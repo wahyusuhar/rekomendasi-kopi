@@ -110,7 +110,7 @@ Saat mencari penyebab kesalahan di laptop, ubah sementara menjadi `APP_DEBUG=tru
 
 Akun bawaan dari seeder:
 
-- Email: `admin@rekomendasi-kopi.test`
+- Email: `admin@gmail.com`
 - Kata sandi: `password`
 
 Ganti kata sandi ini sebelum pengujian asli. Masuk ke admin, buka menu Akun (atau klik nama admin di kanan atas), lalu isi Ganti kata sandi. Di halaman yang sama nama dan email bisa diubah. Semua perubahan meminta kata sandi saat ini.
@@ -121,7 +121,7 @@ Jika lupa kata sandi, jalankan di terminal laptop:
 php artisan admin:password
 ```
 
-Perintah ini meminta kata sandi baru dua kali. Jika ada lebih dari satu akun, sebutkan emailnya: `php artisan admin:password admin@rekomendasi-kopi.test`.
+Perintah ini meminta kata sandi baru dua kali. Jika ada lebih dari satu akun, sebutkan emailnya: `php artisan admin:password admin@gmail.com`.
 
 ## Alur sistem
 

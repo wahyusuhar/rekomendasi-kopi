@@ -6,6 +6,10 @@
 --}}
 @php
     $hasResult = App\Support\RespondentSession::respondent() !== null;
+    // Tombol admin: ke halaman masuk, atau langsung ke dasbor jika admin sudah masuk di browser ini.
+    $admin = auth()->check()
+        ? ['label' => 'Dasbor admin', 'href' => route('admin.dashboard')]
+        : ['label' => 'Masuk admin', 'href' => route('admin.login')];
     $links = [
         ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
         ['label' => 'Kuesioner', 'href' => route('respondent.profile'), 'active' => request()->routeIs('respondent.profile', 'respondent.taste')],
@@ -36,10 +40,16 @@
             @endforeach
         </div>
 
-        <a href="{{ route('respondent.resume') }}"
-            class="night-cta hidden rounded-full bg-night-caramel px-5.5 py-3 text-sm font-bold whitespace-nowrap text-night-on-caramel hover:bg-night-caramel/90 lg:inline-flex">
-            Buka hasil dengan kode
-        </a>
+        <div class="hidden items-center gap-2 lg:flex">
+            <a href="{{ $admin['href'] }}"
+                class="rounded-full px-4 py-3 text-sm font-bold whitespace-nowrap text-night-muted hover:bg-night-text/6 hover:text-night-text">
+                {{ $admin['label'] }}
+            </a>
+            <a href="{{ route('respondent.resume') }}"
+                class="night-cta inline-flex rounded-full bg-night-caramel px-5.5 py-3 text-sm font-bold whitespace-nowrap text-night-on-caramel hover:bg-night-caramel/90">
+                Buka hasil dengan kode
+            </a>
+        </div>
 
         <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-expanded="false" aria-controls="respondent-menu"
             class="night-glass-track min-h-11 rounded-full px-5 text-sm font-bold tracking-[0.05em] text-night-text uppercase lg:hidden">
@@ -66,6 +76,10 @@
             <a href="{{ route('respondent.resume') }}"
                 class="mt-2 flex min-h-12 items-center justify-center rounded-[16px] bg-night-caramel px-4 text-sm font-bold text-night-on-caramel">
                 Buka hasil dengan kode
+            </a>
+            <a href="{{ $admin['href'] }}"
+                class="mt-1 flex min-h-12 items-center justify-center rounded-[16px] px-4 text-sm font-bold text-night-muted hover:bg-night-track hover:text-night-text">
+                {{ $admin['label'] }}
             </a>
         </div>
     </nav>

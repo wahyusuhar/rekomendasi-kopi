@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Respondent;
 
+use App\Models\User;
 use App\Services\RecommendationService;
 use App\Support\RespondentSession;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -147,6 +148,19 @@ class RespondentDesignTest extends TestCase
             $this->assertStringNotContainsString('x-radar-chart', $source, (string) $view);
             $this->assertDoesNotMatchRegularExpression('/(linear|radial|conic)-gradient|bg-gradient|from-\w|via-\w/', $source, (string) $view);
         }
+    }
+
+    public function test_navbar_links_to_admin_login_or_dashboard(): void
+    {
+        $this->get(route('home'))->assertOk()
+            ->assertSee('href="'.route('admin.login').'"', false)
+            ->assertSee('Masuk admin');
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('home'))->assertOk()
+            ->assertSee('href="'.route('admin.dashboard').'"', false)
+            ->assertSee('Dasbor admin')
+            ->assertDontSee('Masuk admin');
     }
 
     public function test_admin_login_keeps_its_light_layout(): void
