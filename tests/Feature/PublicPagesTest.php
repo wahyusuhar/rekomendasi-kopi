@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Coffee;
 use App\Models\Setting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -17,8 +18,8 @@ class PublicPagesTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Judul Penelitian Uji')
-            ->assertSeeText('Cari kopi yang cocok dengan seleramu')
-            ->assertSee('<span class="text-coffee">cocok dengan seleramu</span>', false)
+            ->assertSeeText('Cari kopi yang pas dengan lidahmu')
+            ->assertSee('Mulai kuesioner')
             ->assertSee('href="'.route('respondent.profile').'"', false)
             ->assertSee('href="'.route('respondent.resume').'"', false);
     }
@@ -33,5 +34,19 @@ class PublicPagesTest extends TestCase
     public function test_header_falls_back_to_app_name_when_title_is_missing(): void
     {
         $this->get('/')->assertOk()->assertSee(config('app.name'));
+    }
+
+    public function test_home_lists_every_coffee_from_the_database(): void
+    {
+        Coffee::create(['name' => 'Kopi Beranda', 'bean_origin' => 'Asal Uji', 'brew_method' => 'Tubruk']);
+        Coffee::create(['name' => 'Kopi Berfoto', 'bean_origin' => 'Asal Lain', 'brew_method' => 'V60', 'photo_path' => 'coffees/uji.jpg']);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('2 kopi')
+            ->assertSeeInOrder(['Kopi Beranda', 'Asal Uji', 'Tubruk'])
+            ->assertSeeInOrder(['Kopi Berfoto', 'Asal Lain', 'V60'])
+            ->assertSee('src="'.asset('storage/coffees/uji.jpg').'"', false)
+            ->assertSee('src="'.asset('images/responden/beranda.jpg').'"', false);
     }
 }

@@ -10,15 +10,13 @@ use Tests\Concerns\CreatesCoffeeData;
 use Tests\TestCase;
 
 /**
- * Aturan desain halaman responden: tanpa ikon, tanpa gradien, ilustrasi cangkir di setiap halaman.
+ * Aturan desain halaman responden (tema gelap): tanpa ikon, ilustrasi, atau SVG hiasan; navbar kaca di setiap halaman
+ * dengan menu aktif sesuai halaman.
  */
 class RespondentDesignTest extends TestCase
 {
     use CreatesCoffeeData;
     use RefreshDatabase;
-
-    /** Dua hiasan gelombang + satu ilustrasi cangkir; SVG lain berarti ada ikon. */
-    private const EXPECTED_SVG_COUNT = 3;
 
     protected function setUp(): void
     {
@@ -27,72 +25,108 @@ class RespondentDesignTest extends TestCase
         $this->seedRecommendationData(precisionAtK: true);
     }
 
-    private function assertRespondentDesign(string $html, string $page): void
+    private function assertRespondentDesign(string $html, string $page, ?string $activeMenu): void
     {
-        $this->assertSame(self::EXPECTED_SVG_COUNT, substr_count($html, '<svg'), "Jumlah SVG di halaman {$page}");
-        $this->assertStringContainsString('coffee-steam', $html, "Ilustrasi cangkir di halaman {$page}");
-        $this->assertStringNotContainsStringIgnoringCase('gradient', $html, "Gradien di halaman {$page}");
+        $this->assertSame(0, substr_count($html, '<svg'), "SVG di halaman {$page}");
+        $this->assertStringNotContainsString('coffee-steam', $html, "Ilustrasi cangkir di halaman {$page}");
         $this->assertStringNotContainsString('lucide', $html, "Ikon Lucide di halaman {$page}");
+        $this->assertStringContainsString('data-theme="night"', $html, "Tema gelap di halaman {$page}");
+        $this->assertStringContainsString('Garasi Ngopi', $html, "Navbar di halaman {$page}");
+        $this->assertStringContainsString('href="'.route('respondent.resume').'"', $html, "Tombol buka hasil di halaman {$page}");
+
+        preg_match_all('/aria-current="page"[^>]*>([^<]+)</', $html, $matches);
+        $this->assertSame($activeMenu ? [$activeMenu, $activeMenu] : [], $matches[1], "Menu aktif di halaman {$page}");
     }
 
-    public function test_pages_before_submission_have_no_icons_and_show_the_cup(): void
+    public function test_pages_before_submission_have_no_icons_and_show_the_navbar(): void
     {
-        foreach (['home' => 'Mulai', 'respondent.resume' => 'Buka hasilku', 'respondent.profile' => 'Selanjutnya'] as $route => $button) {
+        $pages = [
+            'home' => ['Mulai kuesioner', 'Beranda'],
+            'respondent.resume' => ['Buka hasilku', null],
+            'respondent.profile' => ['Selanjutnya', 'Kuesioner'],
+        ];
+
+        foreach ($pages as $route => [$button, $activeMenu]) {
             $html = $this->get(route($route))->assertOk()->assertSee($button)->getContent();
-            $this->assertRespondentDesign($html, $route);
+            $this->assertRespondentDesign($html, $route, $activeMenu);
         }
 
         RespondentSession::putDraft('profile', $this->profileAnswers());
-        $html = $this->get(route('respondent.taste'))->assertOk()->assertSeeInOrder(['Kembali', 'Lihat rekomendasi'])->getContent();
-        $this->assertRespondentDesign($html, 'respondent.taste');
+        $html = $this->get(route('respondent.taste'))->assertOk()
+            ->assertSee('Langkah 2 dari 4')
+            ->assertSeeInOrder(['Asam', 'Seberapa kuat rasa asam segar', 'Tidak suka', 'Sangat suka'])
+            ->assertSeeInOrder(['Kembali', '0 dari 6 terjawab', 'Lihat rekomendasi'])
+            ->getContent();
+        $this->assertRespondentDesign($html, 'respondent.taste', 'Kuesioner');
     }
 
-    public function test_pages_after_submission_have_no_icons_and_show_the_cup(): void
+    public function test_pages_after_submission_have_no_icons_and_show_the_navbar(): void
     {
         RespondentSession::enter(app(RecommendationService::class)->createForRespondent($this->profileAnswers() + $this->scores()));
 
-        $html = $this->get(route('respondent.result'))->assertOk()->assertSee('Saya sudah mencoba kopinya')->getContent();
-        $this->assertRespondentDesign($html, 'respondent.result');
+        $html = $this->get(route('respondent.result'))->assertOk()
+            ->assertSeeInOrder(['Tipe seleramu', 'Segmen Uji', 'Kode responden', 'R-001'])
+            ->assertSeeInOrder(['Pilihan 1', 'Seleramu', 'Kopi ini', 'Cara menghitung', 'Lihat perbandingan rasa', 'Isi kuesioner kepuasan'])
+            ->getContent();
+        $this->assertRespondentDesign($html, 'respondent.result', 'Hasil');
+        $this->assertStringNotContainsString('radarChart', $html);
 
         $html = $this->get(route('respondent.satisfaction'))->assertOk()
             ->assertSee('Apakah kopi ini cocok dengan seleramu?')
+            ->assertSeeInOrder(['01 · Aspek Uji', 'Pernyataan uji pertama', '02 · Aspek Uji', 'Pernyataan uji kedua'])
             ->assertSeeInOrder(['Kembali', 'Kirim jawaban'])
             ->getContent();
-        $this->assertRespondentDesign($html, 'respondent.satisfaction');
+        $this->assertRespondentDesign($html, 'respondent.satisfaction', 'Kepuasan');
 
         $html = $this->get(route('respondent.thanks'))->assertOk()->assertSee('Lihat hasilku lagi')->getContent();
-        $this->assertRespondentDesign($html, 'respondent.thanks');
+        $this->assertRespondentDesign($html, 'respondent.thanks', null);
     }
 
-    public function test_profile_heading_has_coffee_colored_accent_and_long_options_use_one_column(): void
+    public function test_profile_uses_segmented_choices_and_a_radio_list_for_serving(): void
     {
         $html = $this->get(route('respondent.profile'))->assertOk()
-            ->assertSeeText('Kenalan dulu, yuk')
-            ->assertSee('<span class="text-coffee">dulu, yuk</span>', false)
+            ->assertSee('Langkah 1 dari 4')
+            ->assertSeeText('Tentang kamu')
             ->assertSee('placeholder="Contoh: NA"', false)
+            ->assertSee('0 dari 7 terjawab')
             ->getContent();
 
-        // Usia (pendek) dua kolom; frekuensi dan penyajian (panjang) satu kolom.
-        $this->assertSame(4, substr_count($html, 'class="grid gap-2.5 grid-cols-2"'));
-        $this->assertSame(2, substr_count($html, 'class="grid gap-2.5"'));
+        // Usia satu baris lima kolom; kesibukan dan jenis biji empat kolom (dua di HP); jenis kelamin dan frekuensi dua kolom.
+        $this->assertSame(1, substr_count($html, 'grid-cols-5'));
+        $this->assertSame(2, substr_count($html, 'grid-cols-2 sm:grid-cols-4'));
+        $this->assertSame(5 + 2 + 4 + 4 + 4, substr_count($html, 'class="peer sr-only"'));
+
+        // Penyajian favorit: daftar radio bulat yang tetap berupa input radio asli.
+        $this->assertSame(5, substr_count($html, 'name="serving_preference"'));
+        $this->assertSame(5, substr_count($html, 'appearance-none rounded-full'));
     }
 
-    public function test_respondent_sources_have_no_icons_or_gradients(): void
+    public function test_respondent_sources_have_no_icons_illustrations_or_inline_gradients(): void
     {
         $views = collect([
             'layouts/public.blade.php', 'public/home.blade.php', 'respondent/result.blade.php', 'respondent/thanks.blade.php',
-            'components/respondent-card.blade.php', 'components/respondent-heading.blade.php', 'components/coffee-cup.blade.php',
-            'components/choice-group.blade.php', 'components/progress.blade.php',
+            'components/choice-group.blade.php', 'components/coffee-photo.blade.php',
         ])->map(fn ($path) => resource_path("views/{$path}"))
+            ->merge(File::glob(resource_path('views/components/respondent-*.blade.php')))
             ->merge(File::files(resource_path('views/livewire/respondent')));
 
         foreach ($views as $view) {
-            $this->assertStringNotContainsString('lucide', File::get($view), (string) $view);
-        }
+            $source = File::get($view);
 
-        foreach ([resource_path('css/app.css'), ...$views] as $file) {
-            $this->assertDoesNotMatchRegularExpression('/(linear|radial|conic)-gradient|bg-gradient|from-\w|via-\w/', File::get($file), (string) $file);
+            $this->assertStringNotContainsString('lucide', $source, (string) $view);
+            $this->assertStringNotContainsString('<svg', $source, (string) $view);
+            $this->assertStringNotContainsString('x-coffee-cup', $source, (string) $view);
+            $this->assertStringNotContainsString('x-radar-chart', $source, (string) $view);
+            $this->assertDoesNotMatchRegularExpression('/(linear|radial|conic)-gradient|bg-gradient|from-\w|via-\w/', $source, (string) $view);
         }
+    }
+
+    public function test_admin_login_keeps_its_light_layout(): void
+    {
+        $html = $this->get(route('admin.login'))->assertOk()->getContent();
+
+        $this->assertStringNotContainsString('data-theme="night"', $html);
+        $this->assertSame(2, substr_count($html, '<svg'));
     }
 
     public function test_steam_animation_respects_reduced_motion(): void

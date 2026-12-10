@@ -58,7 +58,7 @@ class SatisfactionTest extends TestCase
         $this->answer()->assertRedirect(route('respondent.thanks'));
 
         $this->get(route('respondent.satisfaction'))->assertRedirect(route('respondent.thanks'));
-        $this->get(route('respondent.result'))->assertOk()->assertSee('Kuesioner kepuasanmu sudah terkirim')->assertDontSee('Saya sudah mencoba kopinya');
+        $this->get(route('respondent.result'))->assertOk()->assertSee('Kuesioner kepuasanmu sudah terkirim')->assertDontSee('Isi kuesioner kepuasan');
 
         $this->assertSame(2, SatisfactionAnswer::count());
     }

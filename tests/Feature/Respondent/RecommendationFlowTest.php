@@ -68,8 +68,9 @@ class RecommendationFlowTest extends TestCase
             ->assertSee('2 kopi yang paling cocok untukmu')
             ->assertSee('100,0%')
             ->assertSee('1,0000')
-            ->assertSee('Lihat cara menghitung')
-            ->assertSee('Saya sudah mencoba kopinya')
+            ->assertSee('Cara menghitung (bobot tipe Segmen Uji)')
+            ->assertSee('Lihat perbandingan rasa')
+            ->assertSee('Isi kuesioner kepuasan')
             ->assertDontSee('Kopi Tiga');
 
         $this->get(route('respondent.satisfaction'))
@@ -189,7 +190,8 @@ class RecommendationFlowTest extends TestCase
         $this->completeTasteStep();
 
         $html = $this->get(route('respondent.result'))->assertOk()->getContent();
-        $outsideDetail = preg_replace('/Lihat cara menghitung.*?<\/dl>/s', '', $html);
+        $outsideDetail = preg_replace('/<div data-calculation.*?<\/div>/s', '', $html, -1, $boxes);
+        $this->assertSame(2, $boxes, 'Kotak cara menghitung untuk tiap kopi');
 
         foreach (['Weighted Cosine', 'similarity', 'vektor', 'bobot'] as $term) {
             $this->assertStringNotContainsStringIgnoringCase($term, strip_tags($outsideDetail), $term);
