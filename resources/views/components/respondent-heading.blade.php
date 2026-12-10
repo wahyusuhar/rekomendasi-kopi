@@ -1,11 +1,12 @@
-{{-- Judul halaman responden: kata awal warna espresso, lanjutannya warna kopi. --}}
-@props(['lead', 'accent' => null, 'subtitle' => null, 'centered' => false])
+{{-- Judul halaman responden tanpa banner foto (hasil, lanjutkan, terima kasih). --}}
+@props(['title', 'eyebrow' => null, 'subtitle' => null])
 
-<div {{ $attributes->class(['text-center', 'md:text-left' => ! $centered]) }}>
-    <h1 class="font-display text-3xl leading-tight font-semibold text-espresso lg:text-4xl">
-        {{ $lead }}@if ($accent) <span class="text-coffee">{{ $accent }}</span>@endif
-    </h1>
+<div {{ $attributes }}>
+    @if ($eyebrow)
+        <p class="text-sm text-night-muted">{{ $eyebrow }}</p>
+    @endif
+    <h1 class="mt-1.5 text-[28px] leading-[1.15] font-extrabold tracking-[-0.02em] sm:text-4xl">{{ $title }}</h1>
     @if ($subtitle)
-        <p class="mt-2 text-base text-muted">{{ $subtitle }}</p>
+        <p class="mt-3 max-w-160 text-base leading-[1.55] text-night-photo">{{ $subtitle }}</p>
     @endif
 </div>

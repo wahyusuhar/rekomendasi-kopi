@@ -1,30 +1,28 @@
-<form wire:submit="open">
-    <x-respondent-card>
-        <x-respondent-heading lead="Lanjutkan" accent="dengan kode"
-            subtitle="Masukkan kode responden dan inisial yang kamu pakai sebelumnya untuk melihat hasil atau mengisi kuesioner kepuasan." />
+<div class="mx-auto max-w-280 px-4 pt-6 pb-18 sm:px-6">
+    <x-respondent-heading title="Lanjutkan dengan kode"
+        subtitle="Masukkan kode responden dan inisial yang kamu pakai sebelumnya untuk melihat hasil atau mengisi kuesioner kepuasan." />
 
-        <div class="mt-8 space-y-5 md:max-w-sm">
-            <div>
-                <x-label for="code" class="mb-2.5 text-base font-semibold">Kode responden</x-label>
-                <x-input wire:model="code" placeholder="Contoh: R-001" autocomplete="off" autocapitalize="characters"
-                    class="min-h-12 text-base uppercase placeholder:normal-case" />
-                <x-input-error for="code" />
-            </div>
-            <div>
-                <x-label for="initials" class="mb-2.5 text-base font-semibold">Inisial</x-label>
-                <x-input wire:model="initials" maxlength="10" placeholder="Contoh: NA" autocomplete="off" autocapitalize="characters"
-                    class="min-h-12 text-base uppercase placeholder:normal-case" />
-                <x-input-error for="initials" />
-            </div>
-        </div>
+    <form wire:submit="open" class="mt-4">
+        <x-respondent-question id="code" for="code" label="Kode responden" hint="Tertera di halaman hasil, misalnya R-001.">
+            <x-respondent-input wire:model="code" placeholder="Contoh: R-001" autocomplete="off" autocapitalize="characters"
+                class="uppercase placeholder:normal-case sm:max-w-65" />
+            <x-respondent-error for="code" />
+        </x-respondent-question>
 
-        <p class="mt-6 text-sm text-muted">
-            Belum pernah mengisi?
-            <a href="{{ route('respondent.profile') }}" class="font-semibold text-coffee underline-offset-2 hover:underline">Mulai dari awal</a>.
-        </p>
+        <x-respondent-question id="initials" for="initials" label="Inisial" hint="Inisial yang kamu isi saat mengisi kuesioner.">
+            <x-respondent-input wire:model="initials" maxlength="10" placeholder="Contoh: NA" autocomplete="off" autocapitalize="characters"
+                class="uppercase placeholder:normal-case sm:max-w-65" />
+            <x-respondent-error for="initials" />
+        </x-respondent-question>
 
-        <x-slot:footer>
-            <x-button type="submit" size="lg" wire:loading.attr="disabled" wire:target="open" class="flex-1 md:flex-none">Buka hasilku</x-button>
-        </x-slot:footer>
-    </x-respondent-card>
-</form>
+        <x-respondent-actions>
+            <x-slot:back>
+                <span class="text-[15px] text-night-muted">
+                    Belum pernah mengisi?
+                    <a href="{{ route('respondent.profile') }}" class="font-semibold text-night-caramel underline underline-offset-4">Mulai dari awal</a>.
+                </span>
+            </x-slot:back>
+            <x-respondent-button type="submit" wire:loading.attr="disabled" wire:target="open">Buka hasilku</x-respondent-button>
+        </x-respondent-actions>
+    </form>
+</div>

@@ -1,36 +1,41 @@
+@php
+    $attributeLabels = config('coffee.attributes');
+    $scale = range(config('coffee.scale.min'), config('coffee.scale.max'));
+    $answered = collect(array_keys($questions))->filter(fn ($attribute) => filled($this->{$attribute}))->count();
+@endphp
+
 <div>
-    <x-progress :step="2" />
+    <x-respondent-banner :step="2" title="Selera rasamu" image="selera.jpg"
+        subtitle="Pilih {{ min($scale) }} sampai {{ max($scale) }} untuk tiap rasa. {{ min($scale) }} berarti tidak suka atau hampir tidak terasa, {{ max($scale) }} berarti sangat suka dan sangat terasa." />
 
-    <form wire:submit="submit">
-        <x-respondent-card>
-            <x-respondent-heading lead="Seleramu" accent="seperti apa?"
-                subtitle="Pilih angka 1 sampai 5 untuk tiap rasa: 1 berarti tidak suka atau hampir tidak terasa, 5 berarti sangat suka dan sangat terasa." />
+    <div class="mx-auto max-w-280 px-4 pt-4 pb-18 sm:px-6">
+        @if ($unavailable)
+            <x-respondent-alert variant="warning" class="mt-2">
+                Maaf, rekomendasi belum bisa dibuat karena data kopi untuk selera ini belum lengkap.
+                Jawabanmu tetap tersimpan di perangkat ini. Beri tahu petugas kedai, lalu coba lagi sebentar lagi.
+            </x-respondent-alert>
+        @endif
 
-            @if ($unavailable)
-                <x-alert variant="warning" :icon="false" class="mt-6">
-                    Maaf, rekomendasi belum bisa dibuat karena data kopi untuk selera ini belum lengkap.
-                    Jawabanmu tetap tersimpan di perangkat ini. Beri tahu petugas kedai, lalu coba lagi sebentar lagi.
-                </x-alert>
+        <form wire:submit="submit">
+            @foreach ($questions as $attribute => $question)
+                <x-choice-group :model="$attribute" :label="$attributeLabels[$attribute]" :hint="$question"
+                    :options="array_combine($scale, $scale)" :layout="5" low="Tidak suka" high="Sangat suka" />
+            @endforeach
+
+            @if ($errors->any())
+                <x-respondent-alert variant="danger" class="mt-6">Masih ada rasa yang belum dipilih angkanya.</x-respondent-alert>
             @endif
 
-            <div class="mt-8 space-y-7">
-                @foreach ($questions as $attribute => $question)
-                    <x-score-input :model="$attribute" :label="$question" size="lg" live
-                        low="1 · Tidak suka" high="5 · Sangat suka" />
-                @endforeach
-
-                @if ($errors->any())
-                    <x-alert variant="danger" :icon="false">Masih ada rasa yang belum dipilih angkanya.</x-alert>
-                @endif
-            </div>
-
-            <x-slot:footer>
-                <x-button variant="secondary" size="lg" :href="route('respondent.profile')" class="md:mr-auto">Kembali</x-button>
-                <x-button type="submit" size="lg" wire:loading.attr="disabled" wire:target="submit" class="flex-1 md:flex-none">
+            <x-respondent-actions>
+                <x-slot:back>
+                    <x-respondent-button variant="link" :href="route('respondent.profile')">Kembali</x-respondent-button>
+                </x-slot:back>
+                <span class="text-sm text-night-muted">{{ $answered }} dari {{ count($questions) }} terjawab</span>
+                <x-respondent-button type="submit" wire:loading.attr="disabled" wire:target="submit">
                     <span wire:loading.remove wire:target="submit">Lihat rekomendasi</span>
                     <span wire:loading wire:target="submit">Sedang mencarikan kopi...</span>
-                </x-button>
-            </x-slot:footer>
-        </x-respondent-card>
-    </form>
+                </x-respondent-button>
+            </x-respondent-actions>
+        </form>
+    </div>
 </div>
