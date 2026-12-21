@@ -210,7 +210,9 @@ class RecommendationFlowTest extends TestCase
         $taste->call('submit')
             ->assertNoRedirect()
             ->assertSet('unavailable', true)
-            ->assertSee('Maaf, rekomendasi belum bisa dibuat');
+            ->assertSee('Maaf, rekomendasi belum bisa dibuat')
+            ->assertSee('Beri tahu petugas, lalu coba lagi')
+            ->assertDontSee('petugas kedai');
 
         $this->assertSame(0, Respondent::count());
         $this->assertSame(0, SatisfactionAnswer::count());

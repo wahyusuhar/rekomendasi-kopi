@@ -18,7 +18,7 @@
         @if ($unavailable)
             <x-respondent-alert variant="warning" class="mt-4">
                 Maaf, rekomendasi belum bisa dibuat karena data kopi untuk selera ini belum lengkap.
-                Jawabanmu tetap tersimpan di perangkat ini. Beri tahu petugas kedai, lalu coba lagi sebentar lagi.
+                Jawabanmu tetap tersimpan di perangkat ini. Beri tahu petugas, lalu coba lagi sebentar lagi.
             </x-respondent-alert>
         @endif
 
