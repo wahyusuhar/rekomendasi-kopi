@@ -1,31 +1,36 @@
 {
-  "_keterangan": "Data asli dari Form A dan Form B barista (4 Desember 2026, 1 penilai). Tanda '-' pada metode seduh di form berarti sama dengan baris di atasnya. Jangan menambah data karangan.",
+  "_keterangan": "Data asli dari form penilaian UPTD BLK Kabupaten Wonosobo (15 Desember 2026, 1 penilai). Semua sampel diseduh dengan takaran yang sama: 11 g kopi / 200 ml air. Angka nilai kepentingan segmen sama dengan data sebelumnya, penilainya kini Sulthanul Arifien. Jangan menambah data karangan.",
   "penilai": [
     {
-      "nama": "Wibisono",
-      "kedai": "Garasi Ngopi",
-      "jabatan": "Barista",
-      "pengalaman_tahun": 11,
-      "sertifikasi": null,
-      "tanggal_penilaian": "2026-12-04",
-      "_catatan": "Identitas lengkap belum diterima dari Nadya, lengkapi lewat admin"
+      "nama": "Sulthanul Arifien",
+      "kedai": "UPTD BLK Kabupaten Wonosobo",
+      "jabatan": "Instruktur Non-ASN / Asesor Kebaristaan Pengolahan Kopi",
+      "pengalaman_tahun": 3,
+      "sertifikasi": "Metodologi, Barista, Grader, Pengolahan Kopi Industrial",
+      "tanggal_penilaian": "2026-12-15"
     }
   ],
   "kopi": [
-    { "nama": "Arabika Ijen", "jenis_asal": "Arabika Ijen", "metode_seduh": "Saring / Tubruk", "catatan": null,
-      "nilai": { "acidity": 3, "bitterness": 2, "sweetness": 3, "body": 2, "aroma": 3, "aftertaste": 2 } },
-    { "nama": "Arabika Gayo", "jenis_asal": "Arabika Gayo", "metode_seduh": "Saring / Tubruk", "catatan": null,
-      "nilai": { "acidity": 3, "bitterness": 2, "sweetness": 5, "body": 3, "aroma": 5, "aftertaste": 5 } },
-    { "nama": "Arabika Gayo SW", "jenis_asal": "Arabika Gayo, proses semi washed", "metode_seduh": "Saring / Tubruk", "catatan": null,
-      "nilai": { "acidity": 5, "bitterness": 1, "sweetness": 3, "body": 1, "aroma": 2, "aftertaste": 5 } },
-    { "nama": "Arabika Gayo FW", "jenis_asal": "Arabika Gayo, proses full washed", "metode_seduh": "Saring / Tubruk", "catatan": "Balance",
-      "nilai": { "acidity": 3, "bitterness": 3, "sweetness": 3, "body": 3, "aroma": 3, "aftertaste": 4 } },
-    { "nama": "Robusta", "jenis_asal": "Robusta Kaliwiro", "metode_seduh": "Saring / Tubruk", "catatan": null,
-      "nilai": { "acidity": 1, "bitterness": 3, "sweetness": 3, "body": 5, "aroma": 3, "aftertaste": 5 } },
-    { "nama": "Liberika", "jenis_asal": "Liberika Temanggung", "metode_seduh": "Saring / Tubruk", "catatan": null,
-      "nilai": { "acidity": 2, "bitterness": 3, "sweetness": 5, "body": 4, "aroma": 4, "aftertaste": 3 } },
-    { "nama": "Blend", "jenis_asal": "Arabika Ijen Gayo + Robusta Kaliwiro", "metode_seduh": "Espresso base", "catatan": "Balance",
-      "nilai": { "acidity": 3, "bitterness": 4, "sweetness": 3, "body": 4, "aroma": 3, "aftertaste": 5 } }
+    { "nama": "Arabika Slukatan", "jenis_asal": "Arabika", "metode_seduh": "Seduh 11 g kopi / 200 ml air", "catatan": null,
+      "nilai": { "acidity": 3, "bitterness": 2, "sweetness": 5, "body": 3, "aroma": 4, "aftertaste": 4 } },
+    { "nama": "Arabika Lemah Abang Sindoro", "jenis_asal": "Arabika", "metode_seduh": "Seduh 11 g kopi / 200 ml air", "catatan": null,
+      "nilai": { "acidity": 4, "bitterness": 2, "sweetness": 4, "body": 3, "aroma": 4, "aftertaste": 4 } },
+    { "nama": "Arabika Kalijeruk Sumbing", "jenis_asal": "Arabika", "metode_seduh": "Seduh 11 g kopi / 200 ml air", "catatan": null,
+      "nilai": { "acidity": 4, "bitterness": 2, "sweetness": 4, "body": 4, "aroma": 4, "aftertaste": 4 } },
+    { "nama": "Arabika Bowongso Sumbing", "jenis_asal": "Arabika", "metode_seduh": "Seduh 11 g kopi / 200 ml air", "catatan": null,
+      "nilai": { "acidity": 3, "bitterness": 2, "sweetness": 4, "body": 4, "aroma": 5, "aftertaste": 4 } },
+    { "nama": "Arabika Tambi", "jenis_asal": "Arabika", "metode_seduh": "Seduh 11 g kopi / 200 ml air", "catatan": null,
+      "nilai": { "acidity": 4, "bitterness": 2, "sweetness": 4, "body": 3, "aroma": 4, "aftertaste": 4 } },
+    { "nama": "Robusta Sapuran", "jenis_asal": "Robusta", "metode_seduh": "Seduh 11 g kopi / 200 ml air", "catatan": null,
+      "nilai": { "acidity": 2, "bitterness": 4, "sweetness": 3, "body": 5, "aroma": 3, "aftertaste": 4 } },
+    { "nama": "Robusta Leksono", "jenis_asal": "Robusta", "metode_seduh": "Seduh 11 g kopi / 200 ml air", "catatan": null,
+      "nilai": { "acidity": 2, "bitterness": 4, "sweetness": 3, "body": 4, "aroma": 3, "aftertaste": 3 } },
+    { "nama": "Robusta Kepil", "jenis_asal": "Robusta", "metode_seduh": "Seduh 11 g kopi / 200 ml air", "catatan": null,
+      "nilai": { "acidity": 2, "bitterness": 4, "sweetness": 3, "body": 4, "aroma": 3, "aftertaste": 3 } },
+    { "nama": "Robusta Kaliwiro", "jenis_asal": "Robusta", "metode_seduh": "Seduh 11 g kopi / 200 ml air", "catatan": null,
+      "nilai": { "acidity": 2, "bitterness": 4, "sweetness": 3, "body": 5, "aroma": 4, "aftertaste": 4 } },
+    { "nama": "Robusta Kalikajar", "jenis_asal": "Robusta", "metode_seduh": "Seduh 11 g kopi / 200 ml air", "catatan": null,
+      "nilai": { "acidity": 2, "bitterness": 4, "sweetness": 3, "body": 4, "aroma": 3, "aftertaste": 4 } }
   ],
   "segmen": [
     { "nama": "Strong", "gambaran": "Menyukai kopi yang kuat, pahit, dan kental (mis. espresso, kopi tubruk).",
