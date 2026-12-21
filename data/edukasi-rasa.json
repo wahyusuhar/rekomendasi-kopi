@@ -1,0 +1,169 @@
+{
+  "_sumber": "Form C Edukasi Rasa, diisi Bapak Sulthanul Arifien (UPTD BLK Kabupaten Wonosobo)",
+  "catatan_pakar": "Penilaian edukasi ini bersifat umum. Intensitas atribut dipengaruhi varietas, lingkungan tumbuh, proses pascapanen, tingkat sangrai, kesegaran, dan metode seduh. Responden sebaiknya menilai kopi tanpa gula atau susu dengan kondisi penyajian yang seragam.",
+  "rujukan": "SCA Coffee Standards – cupping/sensory evaluation; pengalaman praktik cupping.",
+  "atribut": {
+    "acidity": {
+      "1": {
+        "penjelasan": "Kopi terasa hampir tidak asam; kesan rasanya cenderung datar atau lembut pada sisi keasaman.",
+        "perhatian": "Keasaman rendah bukan berarti kopi lebih baik atau lebih buruk. Tingkat sangrai yang gelap dan cara seduh dapat membuat kesan asam kurang menonjol.",
+        "saran": "Jika menyukai rasa yang lembut dan minim kesan asam, pilih kopi dengan profil keasaman rendah; nilai berdasarkan rasa yang benar-benar dirasakan."
+      },
+      "2": {
+        "penjelasan": "Ada sedikit kesan asam, tetapi tidak terlalu menonjol.",
+        "perhatian": "Jangan langsung menyamakan acidity dengan rasa asam tajam seperti cuka. Keasaman kopi dapat terasa seperti buah dan memberi kesan segar.",
+        "saran": "Perhatikan apakah kesan asam terasa nyaman, bersih, dan seimbang dengan rasa manis serta body."
+      },
+      "3": {
+        "penjelasan": "Keasaman terasa sedang dan cukup seimbang dengan karakter rasa lainnya.",
+        "perhatian": "Penilaian dapat berbeda menurut jenis kopi, proses pascapanen, tingkat sangrai, dan metode seduh.",
+        "saran": "Nilai berdasarkan keseimbangan dan kenyamanan keasaman, bukan semata-mata kuat atau lemahnya rasa asam."
+      },
+      "4": {
+        "penjelasan": "Keasaman cukup jelas dan memberi kesan segar, misalnya menyerupai buah.",
+        "perhatian": "Keasaman yang jelas belum tentu cacat. Namun rasa asam yang menusuk, tidak bersih, atau menyerupai cuka dapat menandakan seduhan atau proses yang kurang sesuai.",
+        "saran": "Jika menyukai kopi segar dan fruity, profil ini dapat dipertimbangkan; pastikan kesannya tetap bersih dan seimbang."
+      },
+      "5": {
+        "penjelasan": "Keasaman sangat menonjol dan menjadi karakter utama yang terasa.",
+        "perhatian": "Intensitas tinggi tidak otomatis berarti kualitas tinggi. Bedakan keasaman buah yang menyenangkan dari rasa asam tajam yang mengganggu.",
+        "saran": "Pilih tingkat keasaman ini bila memang menyukainya; bandingkan beberapa sampel dengan metode seduh yang sama."
+      }
+    },
+    "bitterness": {
+      "1": {
+        "penjelasan": "Rasa pahit hampir tidak terasa; kopi cenderung lembut pada sisi kepahitannya.",
+        "perhatian": "Pahit rendah bukan berarti kopi tidak memiliki karakter. Rasa manis, asam, aroma, dan body juga memengaruhi kesan keseluruhan.",
+        "saran": "Pilih profil ini jika kurang menyukai rasa pahit; tetap perhatikan keseimbangan rasa lainnya."
+      },
+      "2": {
+        "penjelasan": "Ada sedikit rasa pahit di akhir atau setelah ditelan.",
+        "perhatian": "Kesan pahit ringan dapat berasal dari karakter biji maupun proses sangrai dan seduh.",
+        "saran": "Perhatikan apakah pahitnya halus dan tidak menutupi rasa manis atau aroma."
+      },
+      "3": {
+        "penjelasan": "Rasa pahit terasa sedang dan masih seimbang dengan atribut lain.",
+        "perhatian": "Kepahitan bisa meningkat akibat ekstraksi berlebihan, suhu air, ukuran giling, atau tingkat sangrai.",
+        "saran": "Nilai kepahitan pada seduhan yang dibuat konsisten agar perbandingan antarkopi lebih adil."
+      },
+      "4": {
+        "penjelasan": "Rasa pahit cukup kuat dan mudah dikenali.",
+        "perhatian": "Pahit yang kuat tidak selalu buruk, tetapi rasa gosong, arang, atau sangat sepat perlu dibedakan dari pahit khas kopi.",
+        "saran": "Jika menyukai karakter tegas, pilih profil ini selama pahitnya bersih dan tidak mengganggu."
+      },
+      "5": {
+        "penjelasan": "Rasa pahit sangat dominan dan bertahan kuat.",
+        "perhatian": "Jangan menilai hanya dari intensitas. Pahit berlebihan dapat menutupi rasa lain dan mungkin dipengaruhi sangrai atau ekstraksi.",
+        "saran": "Pilih tingkat ini hanya bila sesuai selera; bila terasa gosong atau tidak nyaman, coba seduhan dengan parameter berbeda."
+      }
+    },
+    "sweetness": {
+      "1": {
+        "penjelasan": "Kesan manis alami hampir tidak terasa.",
+        "perhatian": "Manis yang dimaksud adalah kesan manis alami pada kopi, bukan gula yang ditambahkan ke minuman.",
+        "saran": "Jangan menambahkan gula saat menilai; fokus pada kesan manis alami yang tertinggal di lidah."
+      },
+      "2": {
+        "penjelasan": "Ada sedikit kesan manis, tetapi belum menonjol.",
+        "perhatian": "Aroma karamel atau cokelat dapat memberi kesan manis meskipun tidak ada gula tambahan.",
+        "saran": "Coba hirup aroma dan rasakan kembali setelah kopi sedikit mendingin."
+      },
+      "3": {
+        "penjelasan": "Kesan manis sedang dan cukup terasa dalam keseimbangan rasa.",
+        "perhatian": "Persepsi manis dapat dipengaruhi suhu minuman, aroma, dan sensitivitas masing-masing orang.",
+        "saran": "Bandingkan sampel pada suhu dan metode seduh yang serupa."
+      },
+      "4": {
+        "penjelasan": "Kesan manis cukup jelas, misalnya mengingatkan pada gula merah, madu, atau buah matang.",
+        "perhatian": "Deskripsi tersebut merupakan asosiasi rasa, bukan berarti bahan pemanis benar-benar ditambahkan.",
+        "saran": "Catat jenis kesan manis yang paling mudah dikenali agar preferensi lebih spesifik."
+      },
+      "5": {
+        "penjelasan": "Kesan manis alami sangat menonjol dan menjadi karakter yang disukai.",
+        "perhatian": "Pastikan yang dinilai adalah manis alami kopi, bukan rasa manis dari gula, susu, atau sirup tambahan.",
+        "saran": "Pilih profil ini jika menyukai kopi dengan kesan manis kuat; lakukan penilaian pada kopi tanpa tambahan."
+      }
+    },
+    "body": {
+      "1": {
+        "penjelasan": "Sensasi body sangat ringan; terasa encer dan ringan di mulut.",
+        "perhatian": "Body bukan ukuran kekentalan fisik saja. Kandungan terlarut, minyak kopi, filter, dan metode seduh dapat memengaruhi sensasi mulut.",
+        "saran": "Pilih profil ini jika menyukai kopi ringan dan tidak terlalu memenuhi mulut."
+      },
+      "2": {
+        "penjelasan": "Body ringan, tetapi masih memberikan sedikit tekstur.",
+        "perhatian": "Kertas filter, rasio kopi-air, dan tingkat giling dapat membuat body terasa lebih ringan.",
+        "saran": "Perhatikan sensasi saat kopi menyentuh lidah, bukan hanya warna atau kekuatan rasanya."
+      },
+      "3": {
+        "penjelasan": "Body sedang; terasa cukup berisi namun tidak terlalu berat.",
+        "perhatian": "Body berbeda dari intensitas rasa atau kadar kafein. Kopi yang kuat rasanya belum tentu memiliki body tebal.",
+        "saran": "Nilai tekstur di mulut secara terpisah dari pahit, asam, dan aroma."
+      },
+      "4": {
+        "penjelasan": "Body cukup tebal dan memberi sensasi lebih penuh di mulut.",
+        "perhatian": "Metode seduh seperti tubruk atau French press dapat menghasilkan sensasi body berbeda dibanding seduhan kertas filter.",
+        "saran": "Jika menyukai kopi yang terasa penuh, profil ini dapat menjadi pilihan; bandingkan dengan metode seduh yang sama."
+      },
+      "5": {
+        "penjelasan": "Body sangat tebal dan terasa penuh atau pekat di mulut.",
+        "perhatian": "Body tebal tidak otomatis berarti kualitas lebih tinggi. Seduhan terlalu pekat juga dapat terasa berat dan kurang seimbang.",
+        "saran": "Pilih tingkat ini jika menyukai tekstur yang kuat; pastikan kekentalannya tetap nyaman."
+      }
+    },
+    "aroma": {
+      "1": {
+        "penjelasan": "Aroma kopi sangat lemah atau hampir tidak tercium.",
+        "perhatian": "Aroma dipengaruhi kesegaran biji, penyimpanan, tingkat sangrai, suhu, dan kondisi penciuman saat menilai.",
+        "saran": "Cium kopi saat baru diseduh dan ketika sedikit mendingin; hindari parfum atau bau kuat di sekitar."
+      },
+      "2": {
+        "penjelasan": "Aroma tercium ringan dan tidak terlalu beragam.",
+        "perhatian": "Aroma yang lemah bisa dipengaruhi kopi yang sudah lama disangrai atau disimpan kurang rapat.",
+        "saran": "Gunakan gelas bersih dan cium dari jarak dekat tanpa menghirup terlalu kuat."
+      },
+      "3": {
+        "penjelasan": "Aroma sedang dan cukup mudah dikenali.",
+        "perhatian": "Setiap orang dapat mengenali aroma dengan istilah berbeda; tidak harus menemukan semua deskripsi aroma.",
+        "saran": "Catat kesan yang paling mudah dikenali, misalnya kacang, cokelat, rempah, bunga, atau buah."
+      },
+      "4": {
+        "penjelasan": "Aroma cukup kuat dan memiliki karakter yang jelas.",
+        "perhatian": "Aroma kuat tidak selalu berarti lebih baik; perhatikan apakah aromanya bersih dan sesuai dengan karakter yang disukai.",
+        "saran": "Coba identifikasi aroma utama dan apakah aromanya tetap menyenangkan saat kopi mendingin."
+      },
+      "5": {
+        "penjelasan": "Aroma sangat kuat, kompleks, dan mudah dikenali.",
+        "perhatian": "Jangan menyamakan aroma yang kuat dengan aroma yang menyenangkan. Bau apek, tengik, atau gosong perlu dicatat terpisah.",
+        "saran": "Pilih profil ini bila aromanya disukai dan bersih; tuliskan deskripsi aroma yang paling dominan."
+      }
+    },
+    "aftertaste": {
+      "1": {
+        "penjelasan": "Rasa yang tertinggal setelah menelan kopi hampir tidak terasa atau sangat singkat.",
+        "perhatian": "Aftertaste singkat bukan otomatis kekurangan; sebagian orang memang menyukai akhir rasa yang bersih dan cepat hilang.",
+        "saran": "Pilih profil ini jika menyukai sensasi akhir yang ringan dan tidak menetap."
+      },
+      "2": {
+        "penjelasan": "Rasa sisa terasa ringan dan cepat memudar.",
+        "perhatian": "Perhatikan rasa yang tertinggal setelah kopi ditelan, bukan rasa saat kopi masih berada di mulut.",
+        "saran": "Catat apakah akhir rasanya bersih, manis, pahit, atau memiliki kesan lainnya."
+      },
+      "3": {
+        "penjelasan": "Aftertaste terasa sedang dan bertahan beberapa saat.",
+        "perhatian": "Lama bertahan dan kualitas rasa akhir adalah dua hal berbeda; rasa yang lama belum tentu menyenangkan.",
+        "saran": "Nilai durasi sekaligus kenyamanan rasa yang tertinggal."
+      },
+      "4": {
+        "penjelasan": "Aftertaste cukup lama dan karakter rasanya masih jelas setelah ditelan.",
+        "perhatian": "Rasa akhir dapat berubah ketika kopi mendingin. Kepahitan atau rasa sepat yang menetap perlu dibedakan dari akhir rasa yang menyenangkan.",
+        "saran": "Jika menyukai rasa yang bertahan, pilih profil dengan akhir rasa bersih dan seimbang."
+      },
+      "5": {
+        "penjelasan": "Aftertaste sangat lama dan kuat; karakter kopi masih terasa jelas setelah ditelan.",
+        "perhatian": "Aftertaste yang panjang tidak otomatis menunjukkan kualitas tinggi. Perhatikan apakah rasa akhirnya bersih atau justru mengganggu.",
+        "saran": "Pilih tingkat ini jika rasa yang tertinggal tetap menyenangkan dan sesuai selera."
+      }
+    }
+  }
+}
