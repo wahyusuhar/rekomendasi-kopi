@@ -3,6 +3,7 @@
     options: value => label, atau value => ['short' => ..., 'label' => ...] (label panjang dibacakan pembaca layar).
     layout: 2, 4, atau 5 kolom segmented control (4 kolom menjadi 2 di HP), atau 'list' untuk daftar radio bulat.
     low/high: keterangan di bawah skala. live=false memakai wire:model biasa (dikirim saat submit).
+    Slot (opsional) tampil di bawah pilihan, di kolom jawaban, misalnya panel edukasi.
 --}}
 @props([
     'model', 'label', 'options', 'layout' => 2, 'hint' => null, 'eyebrow' => null,
@@ -74,4 +75,6 @@
     @endif
 
     <x-respondent-error :for="$model" />
+
+    {{ $slot }}
 </x-respondent-question>

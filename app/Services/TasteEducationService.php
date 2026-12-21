@@ -2,6 +2,10 @@
 
 namespace App\Services;
 
+use Illuminate\Container\Attributes\Singleton;
+
+// Satu instans per request: file JSON cukup dibaca sekali walau dipanggil berkali-kali.
+#[Singleton]
 class TasteEducationService
 {
     private const FIELDS = ['penjelasan', 'perhatian', 'saran'];

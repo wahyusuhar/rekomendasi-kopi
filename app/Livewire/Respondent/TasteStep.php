@@ -4,6 +4,7 @@ namespace App\Livewire\Respondent;
 
 use App\Exceptions\RecommendationUnavailableException;
 use App\Services\RecommendationService;
+use App\Services\TasteEducationService;
 use App\Support\AttributeVector;
 use App\Support\RespondentSession;
 use Livewire\Attributes\Layout;
@@ -93,7 +94,14 @@ class TasteStep extends Component
 
     public function render()
     {
+        $education = app(TasteEducationService::class);
+
         return view('livewire.respondent.taste-step', [
+            'education' => collect(AttributeVector::keys())
+                ->mapWithKeys(fn (string $attribute) => [$attribute => $education->for($attribute, $this->{$attribute})])
+                ->all(),
+            'educationNote' => $education->note(),
+            'educationSource' => $education->source(),
             'questions' => [
                 'acidity' => 'Seberapa kuat rasa asam segar, seperti buah, yang kamu suka?',
                 'bitterness' => 'Seberapa pahit kopi yang kamu suka?',

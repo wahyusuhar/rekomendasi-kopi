@@ -9,8 +9,14 @@
         subtitle="Pilih {{ min($scale) }} sampai {{ max($scale) }} untuk tiap rasa. {{ min($scale) }} berarti tidak suka atau hampir tidak terasa, {{ max($scale) }} berarti sangat suka dan sangat terasa." />
 
     <div class="mx-auto max-w-280 px-4 pt-4 pb-18 sm:px-6">
+        @if ($educationNote)
+            <p class="mt-2 max-w-170 text-sm leading-normal text-night-muted">
+                <span class="font-bold text-night-text">Catatan pakar:</span> {{ $educationNote }}
+            </p>
+        @endif
+
         @if ($unavailable)
-            <x-respondent-alert variant="warning" class="mt-2">
+            <x-respondent-alert variant="warning" class="mt-4">
                 Maaf, rekomendasi belum bisa dibuat karena data kopi untuk selera ini belum lengkap.
                 Jawabanmu tetap tersimpan di perangkat ini. Beri tahu petugas kedai, lalu coba lagi sebentar lagi.
             </x-respondent-alert>
@@ -19,8 +25,14 @@
         <form wire:submit="submit">
             @foreach ($questions as $attribute => $question)
                 <x-choice-group :model="$attribute" :label="$attributeLabels[$attribute]" :hint="$question"
-                    :options="array_combine($scale, $scale)" :layout="5" low="Tidak suka" high="Sangat suka" />
+                    :options="array_combine($scale, $scale)" :layout="5" low="Tidak suka" high="Sangat suka">
+                    <x-taste-education :id="$attribute" :education="$education[$attribute]" />
+                </x-choice-group>
             @endforeach
+
+            @if ($educationSource)
+                <p class="mt-4 text-xs leading-normal text-night-muted">Sumber edukasi: {{ $educationSource }}</p>
+            @endif
 
             @if ($errors->any())
                 <x-respondent-alert variant="danger" class="mt-6">Masih ada rasa yang belum dipilih angkanya.</x-respondent-alert>
