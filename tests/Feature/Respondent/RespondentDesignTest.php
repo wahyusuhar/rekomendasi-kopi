@@ -186,12 +186,15 @@ class RespondentDesignTest extends TestCase
             ->assertDontSee('Masuk admin');
     }
 
-    public function test_admin_login_keeps_its_light_layout(): void
+    public function test_admin_login_matches_the_respondent_design(): void
     {
-        $html = $this->get(route('admin.login'))->assertOk()->getContent();
+        $html = $this->get(route('admin.login'))->assertOk()
+            ->assertSeeInOrder(['Masuk admin', 'Email', 'Kata sandi', 'Tampilkan', 'Ingat saya', 'Masuk', 'Kembali ke beranda'])
+            ->assertSee('src="'.asset('images/responden/beranda.jpg').'"', false)
+            ->getContent();
 
-        $this->assertStringNotContainsString('data-theme="night"', $html);
-        $this->assertSame(2, substr_count($html, 'preserveAspectRatio="none"'), 'Dua hiasan gelombang');
+        $this->assertRespondentDesign($html, 'admin.login', null);
+        $this->assertStringNotContainsString('preserveAspectRatio', $html, 'Hiasan gelombang lama');
     }
 
     public function test_steam_animation_respects_reduced_motion(): void
