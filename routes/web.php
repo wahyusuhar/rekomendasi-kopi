@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\RespondentExportController;
 use App\Http\Controllers\Admin\SatisfactionRecapController;
 use App\Http\Controllers\RespondentController;
 use App\Livewire\Admin\Account;
@@ -41,6 +42,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::livewire('segmen/{segment}', Segments\Show::class)->name('segments.show');
         Route::livewire('kuesioner', Questionnaire\Index::class)->name('questionnaire.index');
         Route::livewire('responden', Respondents\Index::class)->name('respondents.index');
+        Route::get('responden/export', RespondentExportController::class)->name('respondents.export');
         Route::livewire('responden/{respondent}', Respondents\Show::class)->name('respondents.show');
         Route::get('rekap-kepuasan', SatisfactionRecapController::class)->name('satisfaction.index');
         Route::livewire('pengaturan', Settings\Edit::class)->name('settings.edit');

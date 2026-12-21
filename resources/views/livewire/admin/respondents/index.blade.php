@@ -1,4 +1,11 @@
 <div class="space-y-4">
+    <div class="flex justify-end">
+        <x-button variant="secondary" :href="route('admin.respondents.export')">
+            <x-lucide-file-spreadsheet class="size-4" aria-hidden="true" />
+            Export Excel
+        </x-button>
+    </div>
+
     @if ($totalCount === 0)
         <x-empty-state icon="users">
             Belum ada responden. Data akan muncul setelah kuesioner pertama diisi.

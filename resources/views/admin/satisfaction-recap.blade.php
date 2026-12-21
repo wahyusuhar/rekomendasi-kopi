@@ -10,10 +10,22 @@
         <x-empty-state icon="clipboard-list">
             Belum ada butir kuesioner kepuasan yang aktif. Aktifkan butir di halaman Kuesioner.
         </x-empty-state>
+        <div class="mt-4">
+            <x-button variant="secondary" :href="route('admin.respondents.export')">
+                <x-lucide-file-spreadsheet class="size-4" aria-hidden="true" />
+                Export Excel
+            </x-button>
+        </div>
     @elseif ($overall['respondent_count'] === 0)
         <x-empty-state icon="chart-column">
             Belum ada responden yang mengisi kuesioner kepuasan. Rekap akan muncul setelah kuesioner kepuasan pertama diisi.
         </x-empty-state>
+        <div class="mt-4">
+            <x-button variant="secondary" :href="route('admin.respondents.export')">
+                <x-lucide-file-spreadsheet class="size-4" aria-hidden="true" />
+                Export Excel
+            </x-button>
+        </div>
     @else
         <div class="space-y-8">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -21,10 +33,16 @@
                     Dihitung dari {{ $overall['respondent_count'] }} responden yang sudah mengisi kuesioner kepuasan,
                     pada {{ $overall['item_count'] }} butir yang aktif.
                 </p>
-                <x-button variant="secondary" onclick="window.print()">
-                    <x-lucide-printer class="size-4" aria-hidden="true" />
-                    Cetak
-                </x-button>
+                <div class="flex gap-2">
+                    <x-button variant="secondary" :href="route('admin.respondents.export')">
+                        <x-lucide-file-spreadsheet class="size-4" aria-hidden="true" />
+                        Export Excel
+                    </x-button>
+                    <x-button variant="secondary" onclick="window.print()">
+                        <x-lucide-printer class="size-4" aria-hidden="true" />
+                        Cetak
+                    </x-button>
+                </div>
             </div>
 
             <section class="space-y-3">
