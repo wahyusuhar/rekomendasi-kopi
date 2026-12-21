@@ -36,7 +36,8 @@ class ErrorPagesTest extends TestCase
         $this->get('/uji-error')
             ->assertStatus(500)
             ->assertSee('Terjadi kesalahan')
-            ->assertSee('Beri tahu petugas kedai')
+            ->assertSee('Beri tahu petugas, lalu coba lagi')
+            ->assertDontSee('kedai')
             ->assertDontSee('rahasia-teknis')
             ->assertDontSee('SQLSTATE')
             ->assertDontSee('RuntimeException');

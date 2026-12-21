@@ -22,7 +22,7 @@
     <nav aria-label="Menu utama" @click.outside="open = false"
         class="night-glass relative mx-auto flex h-16 max-w-280 items-center justify-between gap-4 rounded-full pr-2.5 pl-5 sm:pl-6.5">
         <a href="{{ route('home') }}" class="text-[17px] font-extrabold tracking-[-0.01em] whitespace-nowrap text-night-text">
-            Garasi Ngopi<span class="text-night-caramel">.</span>
+            {{ config('app.name') }}<span class="text-night-caramel">.</span>
         </a>
 
         <div class="night-glass-track hidden gap-0.5 rounded-full p-1 lg:flex">

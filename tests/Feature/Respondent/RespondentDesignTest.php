@@ -32,7 +32,8 @@ class RespondentDesignTest extends TestCase
         $this->assertStringNotContainsString('coffee-steam', $html, "Ilustrasi cangkir di halaman {$page}");
         $this->assertStringNotContainsString('lucide', $html, "Ikon Lucide di halaman {$page}");
         $this->assertStringContainsString('data-theme="night"', $html, "Tema gelap di halaman {$page}");
-        $this->assertStringContainsString('Garasi Ngopi', $html, "Navbar di halaman {$page}");
+        $this->assertStringContainsString(e(config('app.name')).'<span class="text-night-caramel">.</span>', $html, "Navbar di halaman {$page}");
+        $this->assertStringNotContainsStringIgnoringCase('Garasi', $html, "Nama kedai lama di halaman {$page}");
         $this->assertStringContainsString('href="'.route('respondent.resume').'"', $html, "Tombol buka hasil di halaman {$page}");
 
         preg_match_all('/aria-current="page"[^>]*>([^<]+)</', $html, $matches);
