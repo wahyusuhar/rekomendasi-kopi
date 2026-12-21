@@ -1,12 +1,13 @@
 @php
     $attributeLabels = config('coffee.attributes');
+    $scaleLabels = config('coffee.scale_labels');
     $scale = range(config('coffee.scale.min'), config('coffee.scale.max'));
     $answered = collect(array_keys($questions))->filter(fn ($attribute) => filled($this->{$attribute}))->count();
 @endphp
 
 <div>
     <x-respondent-banner :step="2" title="Selera rasamu" image="selera.jpg"
-        subtitle="Pilih {{ min($scale) }} sampai {{ max($scale) }} untuk tiap rasa. {{ min($scale) }} berarti tidak suka atau hampir tidak terasa, {{ max($scale) }} berarti sangat suka dan sangat terasa." />
+        subtitle="Pilih {{ min($scale) }} sampai {{ max($scale) }} untuk tiap rasa sesuai tingkat rasa yang kamu suka. {{ min($scale) }} berarti hampir tidak terasa, {{ max($scale) }} berarti sangat kuat terasa." />
 
     <div class="mx-auto max-w-280 px-4 pt-4 pb-18 sm:px-6">
         @if ($educationNote)
@@ -25,7 +26,7 @@
         <form wire:submit="submit">
             @foreach ($questions as $attribute => $question)
                 <x-choice-group :model="$attribute" :label="$attributeLabels[$attribute]" :hint="$question"
-                    :options="array_combine($scale, $scale)" :layout="5" low="Tidak suka" high="Sangat suka">
+                    :options="array_combine($scale, $scale)" :layout="5" :low="$scaleLabels[$attribute]['low']" :high="$scaleLabels[$attribute]['high']">
                     <x-taste-education :id="$attribute" :education="$education[$attribute]" />
                 </x-choice-group>
             @endforeach

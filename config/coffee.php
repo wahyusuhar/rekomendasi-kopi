@@ -20,6 +20,18 @@ return [
     ],
 
     /*
+    | Label ujung skala preferensi rasa (Kuesioner 1 Bagian B): tingkat intensitas per atribut, bukan suka/tidak suka.
+    */
+    'scale_labels' => [
+        'acidity' => ['low' => 'Tidak asam', 'high' => 'Sangat asam'],
+        'bitterness' => ['low' => 'Tidak pahit', 'high' => 'Sangat pahit'],
+        'sweetness' => ['low' => 'Tidak manis', 'high' => 'Sangat manis'],
+        'body' => ['low' => 'Sangat ringan', 'high' => 'Sangat pekat'],
+        'aroma' => ['low' => 'Sangat lemah', 'high' => 'Sangat kuat'],
+        'aftertaste' => ['low' => 'Sangat singkat', 'high' => 'Sangat lama'],
+    ],
+
+    /*
     | Opsi Kuesioner 1 Bagian A (draf, menunggu persetujuan dosen).
     | Kunci serving_preference dirujuk oleh "penyajian terkait" pada segmen, dipakai sebagai pemecah seri saat menentukan segmen.
     */

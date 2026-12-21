@@ -56,7 +56,7 @@ class RespondentDesignTest extends TestCase
         RespondentSession::putDraft('profile', $this->profileAnswers());
         $html = $this->get(route('respondent.taste'))->assertOk()
             ->assertSee('Langkah 2 dari 4')
-            ->assertSeeInOrder(['Asam', 'Seberapa kuat rasa asam segar', 'Tidak suka', 'Sangat suka'])
+            ->assertSeeInOrder(['Asam', 'Seberapa kuat rasa asam segar', 'Tidak asam', 'Sangat asam'])
             ->assertSeeInOrder(['Kembali', '0 dari 6 terjawab', 'Lihat rekomendasi'])
             ->getContent();
         $this->assertRespondentDesign($html, 'respondent.taste', 'Kuesioner');
@@ -84,6 +84,26 @@ class RespondentDesignTest extends TestCase
 
         $html = $this->get(route('respondent.thanks'))->assertOk()->assertSee('Lihat hasilku lagi')->getContent();
         $this->assertRespondentDesign($html, 'respondent.thanks', null);
+    }
+
+    public function test_taste_scale_shows_intensity_labels_per_attribute(): void
+    {
+        RespondentSession::putDraft('profile', $this->profileAnswers());
+
+        $this->assertSame(array_keys(config('coffee.attributes')), array_keys(config('coffee.scale_labels')));
+
+        $this->get(route('respondent.taste'))->assertOk()
+            ->assertSee('Pilih 1 sampai 5 untuk tiap rasa sesuai tingkat rasa yang kamu suka. 1 berarti hampir tidak terasa, 5 berarti sangat kuat terasa.')
+            ->assertSeeInOrder([
+                'Asam', 'Tidak asam', 'Sangat asam',
+                'Pahit', 'Tidak pahit', 'Sangat pahit',
+                'Manis', 'Tidak manis', 'Sangat manis',
+                'Body', 'Sangat ringan', 'Sangat pekat',
+                'Aroma', 'Sangat lemah', 'Sangat kuat',
+                'Aftertaste', 'Sangat singkat', 'Sangat lama',
+            ])
+            ->assertDontSee('Tidak suka')
+            ->assertDontSee('Sangat suka');
     }
 
     public function test_result_and_satisfaction_menus_stay_locked_until_the_questionnaire_is_finished(): void
