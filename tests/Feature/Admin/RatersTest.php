@@ -28,7 +28,20 @@ class RatersTest extends TestCase
         $this->get(route('admin.raters.index'))
             ->assertOk()
             ->assertSee('<title>Penilai · Rekomendasi Kopi</title>', false)
-            ->assertSee('Penilai 1');
+            ->assertSee('Penilai 1')
+            ->assertSee('<th>Instansi / Tempat Kerja</th>', false)
+            ->assertDontSee('Kedai');
+    }
+
+    public function test_shop_field_is_labelled_as_institution(): void
+    {
+        Livewire::test(Index::class)
+            ->call('create')
+            ->assertSee('Instansi / Tempat Kerja')
+            ->set('name', 'Penilai Uji')
+            ->set('shop', str_repeat('a', 101))
+            ->call('save')
+            ->assertHasErrors(['shop' => 'Kolom instansi / tempat kerja tidak boleh lebih dari 100 karakter.']);
     }
 
     public function test_validation_messages_are_indonesian(): void
@@ -53,7 +66,7 @@ class RatersTest extends TestCase
         Livewire::test(Index::class)
             ->call('edit', $rater->id)
             ->assertSet('name', 'Penilai 1')
-            ->set('shop', 'Kedai Uji')
+            ->set('shop', 'Instansi Uji')
             ->set('position', 'Head Barista')
             ->set('experience_years', '6')
             ->set('certification', 'Sertifikat Uji')
@@ -63,7 +76,7 @@ class RatersTest extends TestCase
             ->assertDispatched('notify');
 
         $rater->refresh();
-        $this->assertSame('Kedai Uji', $rater->shop);
+        $this->assertSame('Instansi Uji', $rater->shop);
         $this->assertSame(6, $rater->experience_years);
         $this->assertSame('2026-12-04', $rater->assessed_at->toDateString());
     }

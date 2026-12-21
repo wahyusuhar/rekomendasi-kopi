@@ -13,7 +13,7 @@
         <x-table>
             <x-slot:head>
                 <th>Nama</th>
-                <th>Kedai</th>
+                <th>Instansi / Tempat Kerja</th>
                 <th>Jabatan</th>
                 <th class="text-right">Pengalaman</th>
                 <th>Sertifikasi</th>
@@ -54,7 +54,7 @@
                 </div>
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div>
-                        <x-label for="shop">Kedai</x-label>
+                        <x-label for="shop">Instansi / Tempat Kerja</x-label>
                         <x-input wire:model="shop" />
                         <x-input-error for="shop" />
                     </div>

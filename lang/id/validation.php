@@ -167,7 +167,7 @@ return [
         'remember' => 'ingat saya',
 
         'rater_id' => 'penilai',
-        'shop' => 'kedai',
+        'shop' => 'instansi / tempat kerja',
         'position' => 'jabatan',
         'experience_years' => 'pengalaman (tahun)',
         'certification' => 'sertifikasi',
