@@ -133,38 +133,4 @@ class SatisfactionRecapServiceTest extends TestCase
         $this->assertNull($summary['index']);
         $this->assertNull($summary['category']);
     }
-
-    public function test_precision_at_k_is_averaged_over_respondents_who_marked(): void
-    {
-        $rows = [
-            // resp 1: 2 dari 3 cocok â†’ 2/3
-            ['respondent_id' => 1, 'is_match' => true],
-            ['respondent_id' => 1, 'is_match' => false],
-            ['respondent_id' => 1, 'is_match' => true],
-            // resp 2: 0 dari 3 â†’ 0
-            ['respondent_id' => 2, 'is_match' => false],
-            ['respondent_id' => 2, 'is_match' => false],
-            ['respondent_id' => 2, 'is_match' => false],
-            // resp 3 belum menandai â†’ tidak dihitung
-            ['respondent_id' => 3, 'is_match' => null],
-            ['respondent_id' => 3, 'is_match' => null],
-            // resp 4: 2 dari 2 â†’ 1
-            ['respondent_id' => 4, 'is_match' => true],
-            ['respondent_id' => 4, 'is_match' => true],
-        ];
-
-        $precision = (new SatisfactionRecapService)->precisionAtK($rows);
-
-        // (2/3 + 0 + 1) / 3 = 5/9
-        $this->assertEqualsWithDelta(5 / 9, $precision['average'], 1e-12);
-        $this->assertSame(3, $precision['respondent_count']);
-    }
-
-    public function test_precision_at_k_without_marks(): void
-    {
-        $precision = (new SatisfactionRecapService)->precisionAtK([['respondent_id' => 1, 'is_match' => null]]);
-
-        $this->assertNull($precision['average']);
-        $this->assertSame(0, $precision['respondent_count']);
-    }
 }

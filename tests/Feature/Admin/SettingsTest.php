@@ -46,14 +46,13 @@ class SettingsTest extends TestCase
         Livewire::test(Edit::class)
             ->set('research_title', '  Judul Uji  ')
             ->set('top_n', '2')
-            ->set('precision_at_k', true)
             ->call('save')
             ->assertHasNoErrors()
             ->assertDispatched('notify');
 
         $this->assertSame('Judul Uji', Setting::valueOf('research_title'));
         $this->assertSame(2, Setting::valueOf('top_n'));
-        $this->assertTrue(Setting::valueOf('precision_at_k'));
+        $this->assertNull(Setting::valueOf('precision_at_k'));
     }
 
     public function test_empty_research_title_falls_back_to_app_name(): void

@@ -83,7 +83,6 @@ class RecommendationServiceTest extends TestCase
         $this->assertEquals(['acidity' => 3.0, 'bitterness' => 3.0, 'sweetness' => 3.0, 'body' => 3.0, 'aroma' => 3.0, 'aftertaste' => 3.0], $detail['b']);
         $this->assertEqualsWithDelta(1 / 6, $detail['w']['acidity'], 1e-12);
         $this->assertEqualsWithDelta(4.5, $detail['numerator'], 1e-12);
-        $this->assertNull($recommendations[0]->is_match);
     }
 
     public function test_respondent_codes_are_sequential(): void

@@ -45,7 +45,7 @@ trait CreatesCoffeeData
     /**
      * Satu segmen berbobot, tiga kopi bernilai sensori, Top-N = 2, dua butir aktif dan satu nonaktif.
      */
-    protected function seedRecommendationData(bool $precisionAtK = false): void
+    protected function seedRecommendationData(): void
     {
         $rater = $this->makeRater();
 
@@ -56,7 +56,6 @@ trait CreatesCoffeeData
         }
 
         Setting::create(['key' => 'top_n', 'value' => 2]);
-        Setting::create(['key' => 'precision_at_k', 'value' => $precisionAtK]);
 
         QuestionnaireItem::create(['code' => 'P1', 'aspect' => 'Aspek Uji', 'statement' => 'Pernyataan uji pertama', 'order' => 1, 'is_active' => true]);
         QuestionnaireItem::create(['code' => 'P2', 'aspect' => 'Aspek Uji', 'statement' => 'Pernyataan uji kedua', 'order' => 2, 'is_active' => true]);

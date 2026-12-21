@@ -207,7 +207,6 @@ return [
         'aftertaste' => 'aftertaste',
 
         'top_n' => 'jumlah rekomendasi (Top-N)',
-        'precision_at_k' => 'Precision@K',
         'research_title' => 'judul penelitian',
     ],
 

@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\QuestionnaireItem;
-use App\Models\Recommendation;
 use App\Models\Segment;
 use Illuminate\Support\Facades\DB;
 
@@ -21,13 +20,11 @@ class SatisfactionRecapService
             ->whereIn('satisfaction_answers.questionnaire_item_id', $items->modelKeys())
             ->get(['satisfaction_answers.respondent_id', 'satisfaction_answers.questionnaire_item_id', 'satisfaction_answers.score', 'respondents.segment_id']);
 
-        $topRecommendations = Recommendation::where('is_top', true)->get(['respondent_id', 'is_match']);
-
         return $this->calculate(
             $items->map->only('id', 'code', 'aspect', 'statement')->all(),
             $answers->map(fn ($row) => (array) $row)->all(),
             Segment::orderBy('priority')->get(['id', 'name'])->map->only('id', 'name')->all(),
-        ) + ['precision' => $this->precisionAtK($topRecommendations->map->only('respondent_id', 'is_match')->all())];
+        );
     }
 
     /**
@@ -98,25 +95,5 @@ class SatisfactionRecapService
         $categories = collect(config('coffee.satisfaction_categories'))->sortBy('min');
 
         return ($categories->last(fn (array $category) => $index >= $category['min']) ?? $categories->first())['label'];
-    }
-
-    /**
-     * Precision@K = jumlah kopi Top-N yang ditandai cocok / K, dirata-rata atas responden
-     * yang sudah memberi tanda; K = jumlah kopi Top-N responden itu.
-     *
-     * @param  list<array{respondent_id: int, is_match: ?bool}>  $topRecommendations
-     * @return array{average: ?float, respondent_count: int}
-     */
-    public function precisionAtK(array $topRecommendations): array
-    {
-        $perRespondent = collect($topRecommendations)
-            ->groupBy('respondent_id')
-            ->filter(fn ($group) => $group->whereNotNull('is_match')->isNotEmpty())
-            ->map(fn ($group) => $group->filter(fn ($row) => (bool) $row['is_match'])->count() / $group->count());
-
-        return [
-            'average' => $perRespondent->isEmpty() ? null : $perRespondent->avg(),
-            'respondent_count' => $perRespondent->count(),
-        ];
     }
 }

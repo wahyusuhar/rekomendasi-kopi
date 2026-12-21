@@ -23,7 +23,7 @@ class RespondentDesignTest extends TestCase
     {
         parent::setUp();
 
-        $this->seedRecommendationData(precisionAtK: true);
+        $this->seedRecommendationData();
     }
 
     private function assertRespondentDesign(string $html, string $page, ?string $activeMenu): void
@@ -74,7 +74,9 @@ class RespondentDesignTest extends TestCase
         $this->assertStringNotContainsString('radarChart', $html);
 
         $html = $this->get(route('respondent.satisfaction'))->assertOk()
-            ->assertSee('Apakah kopi ini cocok dengan seleramu?')
+            ->assertDontSee('Apakah kopi ini cocok dengan seleramu?')
+            ->assertDontSee('Tidak cocok')
+            ->assertSee('dari 2 terjawab')
             ->assertSeeInOrder(['01 · Aspek Uji', 'Pernyataan uji pertama', '02 · Aspek Uji', 'Pernyataan uji kedua'])
             ->assertSeeInOrder(['Kembali', 'Kirim jawaban'])
             ->getContent();

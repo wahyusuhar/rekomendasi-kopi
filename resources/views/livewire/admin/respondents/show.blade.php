@@ -96,9 +96,6 @@
                 <th class="text-right">Similarity</th>
                 <th class="text-right">Persentase</th>
                 <th>Top-N</th>
-                @if ($hasMatches)
-                    <th>Penilaian responden</th>
-                @endif
             </x-slot:head>
             @foreach ($respondent->recommendations as $recommendation)
                 <tr wire:key="similarity-{{ $recommendation->id }}" @class(['bg-cream' => $recommendation->is_top])>
@@ -111,15 +108,6 @@
                             <x-badge variant="accent">Top-N</x-badge>
                         @endif
                     </td>
-                    @if ($hasMatches)
-                        <td>
-                            @if ($recommendation->is_match === true)
-                                <x-badge variant="success">Cocok</x-badge>
-                            @elseif ($recommendation->is_match === false)
-                                <x-badge variant="danger">Tidak cocok</x-badge>
-                            @endif
-                        </td>
-                    @endif
                 </tr>
             @endforeach
         </x-table>

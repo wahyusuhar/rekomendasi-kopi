@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['respondent_id', 'coffee_id', 'rank', 'similarity', 'is_top', 'calculation_detail', 'is_match'])]
+#[Fillable(['respondent_id', 'coffee_id', 'rank', 'similarity', 'is_top', 'calculation_detail'])]
 class Recommendation extends Model
 {
     protected function casts(): array
@@ -16,7 +16,6 @@ class Recommendation extends Model
             'similarity' => 'float',
             'is_top' => 'boolean',
             'calculation_detail' => 'array',
-            'is_match' => 'boolean',
         ];
     }
 

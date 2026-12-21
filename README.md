@@ -131,7 +131,7 @@ Perintah ini meminta kata sandi baru dua kali. Jika ada lebih dari satu akun, se
 2. Langkah 1, profil (Kuesioner 1 Bagian A): inisial, usia, jenis kelamin, pekerjaan, frekuensi minum kopi, penyajian favorit, jenis biji favorit.
 3. Langkah 2, selera rasa (Kuesioner 1 Bagian B): nilai 1–5 untuk asam, pahit, manis, body, aroma, dan aftertaste. Jawaban langkah 1–2 disimpan di sesi dan baru masuk database saat tombol Lihat rekomendasi ditekan.
 4. Langkah 3, hasil: kode responden (misalnya `R-001`), segmen beserta alasannya, daftar Top-N kopi dengan persentase kecocokan dan radar chart, serta tombol Lihat cara menghitung.
-5. Langkah 4, kuesioner kepuasan (Kuesioner 2) setelah responden mencicipi kopi. Jika Precision@K aktif, responden juga menandai tiap kopi Cocok atau Tidak cocok. Kuesioner hanya bisa diisi satu kali.
+5. Langkah 4, kuesioner kepuasan (Kuesioner 2) setelah responden mencicipi kopi. Kuesioner hanya bisa diisi satu kali.
 6. Halaman terima kasih.
 
 Responden yang menutup browser bisa kembali lewat Lanjutkan dengan kode di beranda (`/lanjutkan`) dengan memasukkan kode responden dan inisialnya.
@@ -141,7 +141,7 @@ Responden yang menutup browser bisa kembali lewat Lanjutkan dengan kode di beran
 - Dashboard: jumlah kopi, penilai, responden, responden yang sudah mengisi kepuasan, distribusi segmen, dan indeks kepuasan keseluruhan.
 - Penilai, Kopi, Segmen & Bobot, Kuesioner, Pengaturan: data master (lihat bagian Mengganti data).
 - Responden: daftar, detail lengkap (jawaban, skor segmen, similarity semua kopi, langkah perhitungan, jawaban kepuasan), dan hapus.
-- Rekap Kepuasan: tabel per butir, per aspek, per segmen, keseluruhan, grafik indeks per butir, dan Precision@K.
+- Rekap Kepuasan: tabel per butir, per aspek, per segmen, keseluruhan, dan grafik indeks per butir.
 - Akun: ganti nama, email, dan kata sandi.
 
 ## Letak rumus di kode
@@ -156,7 +156,6 @@ Semua perhitungan ada di `app/Services/`. Tidak ada pembulatan di dalam perhitun
 | Penentuan segmen rule-based | `SegmentationService::determine()`, skor segmen di `score()` |
 | Simpan responden, peringkat semua kopi, penanda Top-N | `RecommendationService::createForRespondent()`, `rank()` |
 | Rekap kepuasan (butir, aspek, segmen, keseluruhan, kategori) | `SatisfactionRecapService::recap()`, `calculate()`, `summarize()`, `category()` |
-| Precision@K | `SatisfactionRecapService::precisionAtK()` |
 
 Contoh hitung manual yang dicocokkan dengan hasil sistem ada di `tests/Unit/Services/`. Semua test dijalankan dengan:
 
@@ -175,7 +174,7 @@ Perubahan data master hanya berlaku untuk responden berikutnya. Hasil responden 
 - **Identitas penilai**: Admin, Penilai (nama, instansi / tempat kerja, jabatan, pengalaman, sertifikasi, tanggal penilaian).
 - **Bobot segmen**: Admin, Segmen & Bobot, klik Bobot pada segmen, lalu isi nilai kepentingan per penilai. Bobot ternormalisasi tampil di bawah tabel. Di halaman daftar segmen juga bisa diubah atribut penentu, penyajian terkait, dan prioritas yang dipakai untuk menentukan segmen.
 - **Butir kuesioner kepuasan**: Admin, Kuesioner. Tambah, ubah, urutkan, aktifkan, atau nonaktifkan butir. Butir yang sudah dijawab tidak bisa dihapus, cukup dinonaktifkan. Rekap hanya menghitung butir aktif.
-- **Top-N dan Precision@K**: Admin, Pengaturan. Di sini juga judul penelitian yang tampil di halaman responden.
+- **Top-N**: Admin, Pengaturan. Di sini juga judul penelitian yang tampil di halaman responden.
 - **Opsi Kuesioner 1 Bagian A, skala Likert, dan batas kategori kepuasan**: ubah di `config/coffee.php`, lalu jalankan `php artisan config:clear`.
 
 ## Mengganti data awal di laptop yang sudah terisi

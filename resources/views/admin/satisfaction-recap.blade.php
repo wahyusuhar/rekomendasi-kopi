@@ -139,29 +139,6 @@
                 </x-table>
             </section>
 
-            @if ($precisionEnabled)
-                <section class="space-y-3 break-inside-avoid">
-                    <h2 class="text-base font-semibold text-espresso">Precision@K</h2>
-                    @if ($recap['precision']['respondent_count'] === 0)
-                        <x-empty-state icon="circle-check">Belum ada responden yang menandai kopi Cocok/Tidak cocok.</x-empty-state>
-                    @else
-                        <dl class="grid max-w-md gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
-                            <div class="bg-surface px-4 py-3">
-                                <dt class="text-xs text-muted">Rata-rata Precision@K</dt>
-                                <dd class="mt-0.5 text-lg font-semibold tabular-nums text-espresso">
-                                    {{ Format::decimal($recap['precision']['average'], 4) }}
-                                    <span class="text-sm font-normal text-muted">({{ Format::decimal($recap['precision']['average'] * 100) }}%)</span>
-                                </dd>
-                            </div>
-                            <div class="bg-surface px-4 py-3">
-                                <dt class="text-xs text-muted">Responden yang mengisi</dt>
-                                <dd class="mt-0.5 text-lg font-semibold tabular-nums text-espresso">{{ $recap['precision']['respondent_count'] }}</dd>
-                            </div>
-                        </dl>
-                    @endif
-                </section>
-            @endif
-
             <section class="break-inside-avoid rounded-lg border border-line bg-surface px-5 py-4 text-sm">
                 <h2 class="font-semibold text-espresso">Rumus</h2>
                 <ul class="mt-2 list-disc space-y-1 pl-5 text-espresso">
@@ -170,9 +147,6 @@
                     <li>Rata-rata = total skor / (jumlah responden × jumlah butir).</li>
                     <li>Indeks (%) = total skor / (5 × jumlah responden × jumlah butir) × 100.</li>
                     <li>Per butir: jumlah butir = 1. Per aspek: butir dalam aspek itu. Per segmen: responden dalam segmen itu.</li>
-                    @if ($precisionEnabled)
-                        <li>Precision@K = jumlah kopi yang ditandai cocok / K, dengan K = jumlah kopi Top-N yang ditampilkan ke responden; lalu dirata-rata atas responden yang mengisi.</li>
-                    @endif
                 </ul>
                 <p class="mt-3 font-semibold text-espresso">Kategori indeks</p>
                 <ul class="mt-1 grid gap-x-6 gap-y-0.5 text-espresso sm:grid-cols-2 lg:grid-cols-3">

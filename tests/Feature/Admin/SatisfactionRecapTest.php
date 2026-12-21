@@ -4,7 +4,6 @@ namespace Tests\Feature\Admin;
 
 use App\Models\QuestionnaireItem;
 use App\Models\Respondent;
-use App\Models\Setting;
 use App\Models\User;
 use App\Services\RecommendationService;
 use App\Services\SatisfactionRecapService;
@@ -90,26 +89,7 @@ class SatisfactionRecapTest extends TestCase
             ->assertSee('Indeks (%) = total skor / (5 × jumlah responden × jumlah butir) × 100.')
             ->assertSee('Grafik batang indeks kepuasan per butir')
             ->assertSee('0–19,99: Sangat Tidak Puas')
-            ->assertSee('80–100: Sangat Puas');
-    }
-
-    public function test_precision_at_k_shown_only_when_enabled(): void
-    {
-        $first = $this->respondentWithScores(4, 4);
-        $second = $this->respondentWithScores(4, 4);
-
-        // Responden 1: 1 dari 2 cocok (0,5); responden 2: 2 dari 2 (1) → rata-rata 0,75
-        [$a, $b] = $first->recommendations->where('is_top', true)->values()->all();
-        $a->update(['is_match' => true]);
-        $b->update(['is_match' => false]);
-        $second->recommendations()->where('is_top', true)->update(['is_match' => true]);
-
-        $this->get(route('admin.satisfaction.index'))->assertOk()->assertDontSee('Rata-rata Precision@K');
-
-        Setting::where('key', 'precision_at_k')->update(['value' => json_encode(true)]);
-
-        $this->get(route('admin.satisfaction.index'))
-            ->assertOk()
-            ->assertSeeInOrder(['Rata-rata Precision@K', '0,7500', '(75,00%)', 'Responden yang mengisi', '2']);
+            ->assertSee('80–100: Sangat Puas')
+            ->assertDontSee('Precision@K');
     }
 }

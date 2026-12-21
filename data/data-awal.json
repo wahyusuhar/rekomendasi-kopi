@@ -68,5 +68,5 @@
       { "kode": "K10", "aspek": "Kepuasan keseluruhan", "pernyataan": "Saya bersedia menggunakan sistem ini lagi untuk memilih kopi." }
     ]
   },
-  "pengaturan": { "top_n": 3, "precision_at_k": false }
+  "pengaturan": { "top_n": 3 }
 }

@@ -16,13 +16,10 @@ class Edit extends Component
 
     public $top_n = '';
 
-    public bool $precision_at_k = false;
-
     public function mount(): void
     {
         $this->research_title = (string) Setting::valueOf('research_title', '');
         $this->top_n = Setting::valueOf('top_n', 3);
-        $this->precision_at_k = (bool) Setting::valueOf('precision_at_k', false);
     }
 
     protected function rules(): array
@@ -30,7 +27,6 @@ class Edit extends Component
         return [
             'research_title' => ['nullable', 'string', 'max:255'],
             'top_n' => ['required', 'integer', 'min:1', 'max:'.$this->profiledCoffeeCount()],
-            'precision_at_k' => ['boolean'],
         ];
     }
 

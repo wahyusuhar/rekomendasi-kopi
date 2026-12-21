@@ -138,19 +138,6 @@ class RespondentsTest extends TestCase
         $this->assertSame(3, $respondent->recommendations()->count());
     }
 
-    public function test_detail_shows_match_marks_when_present(): void
-    {
-        $respondent = $this->createRespondent();
-        [$first, $second] = $respondent->recommendations->where('is_top', true)->values()->all();
-        $first->update(['is_match' => true]);
-        $second->update(['is_match' => false]);
-
-        $this->get(route('admin.respondents.show', $respondent))
-            ->assertOk()
-            ->assertSee('Penilaian responden')
-            ->assertSeeInOrder(['Cocok', 'Tidak cocok']);
-    }
-
     public function test_detail_without_satisfaction_shows_empty_state(): void
     {
         $this->get(route('admin.respondents.show', $this->createRespondent()))

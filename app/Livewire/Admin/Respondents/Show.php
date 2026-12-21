@@ -50,7 +50,6 @@ class Show extends Component
             'steps' => $this->respondent->recommendations->mapWithKeys(fn ($recommendation) => [
                 $recommendation->id => $weightedCosine->steps($recommendation->calculation_detail),
             ]),
-            'hasMatches' => $this->respondent->recommendations->contains(fn ($recommendation) => $recommendation->is_match !== null),
             'topN' => $this->respondent->recommendations->where('is_top', true)->count(),
         ])->title("Responden {$this->respondent->code}");
     }
