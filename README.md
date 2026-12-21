@@ -1,8 +1,8 @@
 # Sistem Rekomendasi Kopi Personal
 
-Aplikasi web untuk penelitian "Recommendation Personalized Coffee Berbasis Profil Sensori dan Segmentasi Konsumen Menggunakan Metode Weighted Cosine Similarity". Responden mengisi profil dan selera rasa lewat HP, sistem menentukan segmennya dan mengurutkan kopi dengan Weighted Cosine Similarity, lalu responden mengisi kuesioner kepuasan. Admin mengelola data kopi, nilai barista, bobot segmen, butir kuesioner, dan melihat rekap.
+Aplikasi web untuk penelitian "Recommendation Personalized Coffee Berbasis Profil Sensori dan Segmentasi Konsumen Menggunakan Metode Weighted Cosine Similarity". Responden mengisi profil dan selera rasa lewat HP, sistem menentukan segmennya dan mengurutkan kopi dengan Weighted Cosine Similarity, lalu responden mengisi kuesioner kepuasan. Admin mengelola data kopi, nilai sensori dari penilai, bobot segmen, butir kuesioner, dan melihat rekap.
 
-Data awal (kopi, nilai barista, bobot segmen, butir kuesioner) ada di `data/data-awal.json` dan dimuat oleh seeder.
+Penelitian dilakukan di UPTD Balai Latihan Kerja (BLK) Kabupaten Wonosobo dengan kopi lokal Wonosobo. Data awal (10 kopi, penilai dan nilai sensorinya, bobot segmen, butir kuesioner) ada di `data/data-awal.json` dan dimuat oleh seeder.
 
 Teknologi: Laravel 13, Livewire 4, Tailwind CSS 4, Chart.js, MySQL/MariaDB.
 
@@ -75,7 +75,7 @@ Saat mengubah tampilan, `npm run dev` bisa dijalankan di terminal kedua agar per
 
 ### Diakses dari HP responden (satu WiFi atau hotspot)
 
-1. Laptop dan HP harus terhubung ke jaringan yang sama: WiFi kedai, hotspot HP, atau hotspot dari laptop.
+1. Laptop dan HP harus terhubung ke jaringan yang sama: WiFi tempat penelitian, hotspot HP, atau hotspot dari laptop.
 2. Pastikan `npm run dev` tidak sedang berjalan, lalu jalankan `npm run build`. Selama `npm run dev` aktif, HP mencoba memuat CSS dari `localhost` miliknya sendiri sehingga tampilan berantakan. Jika sudah telanjur, hentikan `npm run dev` lalu hapus file `public/hot`.
 3. Jalankan server agar bisa dihubungi dari perangkat lain:
 
@@ -102,7 +102,7 @@ Jika HP tidak bisa membuka halaman padahal laptop bisa, kemungkinan besar port 8
 
 ### Mode debug
 
-`.env` hasil salinan `.env.example` memakai `APP_DEBUG=false`. Dengan nilai ini, jika terjadi kesalahan, responden hanya melihat halaman error berbahasa Indonesia tanpa detail teknis. Biarkan `false` selama pengujian di kedai.
+`.env` hasil salinan `.env.example` memakai `APP_DEBUG=false`. Dengan nilai ini, jika terjadi kesalahan, responden hanya melihat halaman error berbahasa Indonesia tanpa detail teknis. Biarkan `false` selama pengujian di tempat penelitian.
 
 Saat mencari penyebab kesalahan di laptop, ubah sementara menjadi `APP_DEBUG=true` di `.env`, lalu jalankan `php artisan config:clear` dan muat ulang halaman. Kembalikan ke `false` setelah selesai. Catatan kesalahan juga tersimpan di `storage/logs/laravel.log`.
 
@@ -171,12 +171,26 @@ Test memakai database SQLite di memori, sehingga tidak menyentuh database `rekom
 Perubahan data master hanya berlaku untuk responden berikutnya. Hasil responden yang sudah tersimpan tidak dihitung ulang; halaman admin menampilkan peringatan jika sudah ada responden.
 
 - **Data kopi**: Admin, Kopi. Tambah atau ubah nama, jenis biji dan asal, metode seduh, catatan, deskripsi, harga, dan foto. Kopi yang sudah masuk hasil rekomendasi responden tidak bisa dihapus.
-- **Nilai sensori barista**: Admin, Kopi, klik nama kopi, lalu Tambah nilai. Satu penilai satu baris nilai per kopi. Profil kopi otomatis menjadi rata-rata semua penilai. Kopi tanpa nilai sensori tidak ikut direkomendasikan.
-- **Identitas penilai**: Admin, Penilai (nama, kedai, jabatan, pengalaman, sertifikasi, tanggal penilaian).
+- **Nilai sensori penilai**: Admin, Kopi, klik nama kopi, lalu Tambah nilai. Satu penilai satu baris nilai per kopi. Profil kopi otomatis menjadi rata-rata semua penilai. Kopi tanpa nilai sensori tidak ikut direkomendasikan.
+- **Identitas penilai**: Admin, Penilai (nama, instansi / tempat kerja, jabatan, pengalaman, sertifikasi, tanggal penilaian).
 - **Bobot segmen**: Admin, Segmen & Bobot, klik Bobot pada segmen, lalu isi nilai kepentingan per penilai. Bobot ternormalisasi tampil di bawah tabel. Di halaman daftar segmen juga bisa diubah atribut penentu, penyajian terkait, dan prioritas yang dipakai untuk menentukan segmen.
 - **Butir kuesioner kepuasan**: Admin, Kuesioner. Tambah, ubah, urutkan, aktifkan, atau nonaktifkan butir. Butir yang sudah dijawab tidak bisa dihapus, cukup dinonaktifkan. Rekap hanya menghitung butir aktif.
 - **Top-N dan Precision@K**: Admin, Pengaturan. Di sini juga judul penelitian yang tampil di halaman responden.
 - **Opsi Kuesioner 1 Bagian A, skala Likert, dan batas kategori kepuasan**: ubah di `config/coffee.php`, lalu jalankan `php artisan config:clear`.
+
+## Mengganti data awal di laptop yang sudah terisi
+
+Jika database di laptop masih berisi data kopi dan penilai lama, ganti dengan isi `data/data-awal.json` tanpa mengosongkan seluruh database:
+
+```
+php artisan data:ganti-awal
+```
+
+Perintah ini menghapus semua kopi (beserta nilai sensori dan fotonya) dan semua penilai (beserta nilai kepentingan segmennya), lalu memasukkan penilai, kopi, dan nilai kepentingan segmen dari `data/data-awal.json`. Akun admin, segmen, butir kuesioner, dan pengaturan tidak diubah. Sebelum menghapus, perintah menampilkan ringkasan dan meminta konfirmasi. Semua langkah berjalan dalam satu transaksi, jadi jika gagal di tengah jalan tidak ada data yang berubah.
+
+- Jika sudah ada responden, perintah berhenti dan menampilkan jumlahnya, karena rekomendasi mereka merujuk ke kopi lama. Untuk tetap melanjutkan sekaligus menghapus semua responden, rekomendasi, dan jawaban kepuasan mereka, jalankan `php artisan data:ganti-awal --hapus-responden`.
+- Tambahkan `--force` untuk melewati konfirmasi.
+- Nama segmen di database harus sama dengan nama segmen di `data/data-awal.json`. Jika berbeda, perintah berhenti tanpa mengubah data.
 
 ## Membersihkan data percobaan sebelum pengujian asli
 

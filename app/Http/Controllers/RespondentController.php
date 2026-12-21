@@ -25,7 +25,7 @@ class RespondentController extends Controller
     }
 
     /**
-     * Perangkat dipakai bergantian di kedai: lepaskan responden dan draf di session ini agar orang berikutnya mulai dari awal.
+     * Perangkat dipakai bergantian di tempat penelitian: lepaskan responden dan draf di session ini agar orang berikutnya mulai dari awal.
      * Data responden sebelumnya tetap tersimpan dan bisa dibuka lagi dengan kode + inisial.
      */
     public function restart(): RedirectResponse
