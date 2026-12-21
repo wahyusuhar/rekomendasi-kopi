@@ -15,7 +15,7 @@
                     <p class="text-sm text-night-photo">{{ App\Models\Setting::researchTitle() }}</p>
                     <h1 class="mt-2.5 text-[36px] leading-[1.08] font-extrabold tracking-[-0.025em] sm:text-[52px]">Cari kopi yang pas dengan lidahmu</h1>
                     <p class="mt-4 text-base leading-[1.6] text-night-photo sm:text-[17px]">
-                        Isi kebiasaan minum kopi dan selera rasamu. Sistem mencocokkannya dengan penilaian barista,
+                        Isi kebiasaan minum kopi dan selera rasamu. Sistem mencocokkannya dengan penilaian pakar,
                         lalu menampilkan kopi yang paling cocok untukmu.
                     </p>
                 </div>
@@ -44,7 +44,7 @@
         <section class="mx-auto max-w-280 px-4 pt-14 pb-18 sm:px-6" aria-labelledby="coffee-list-title">
             <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                 <h2 id="coffee-list-title" class="text-[22px] font-bold">Kopi yang bisa direkomendasikan</h2>
-                <span class="text-sm text-night-muted">{{ $coffees->count() }} kopi · profil rasa dinilai barista</span>
+                <span class="text-sm text-night-muted">{{ $coffees->count() }} kopi · profil rasa dinilai pakar</span>
             </div>
 
             <ul tabindex="0" aria-label="Daftar kopi, geser ke samping" class="mt-5 flex snap-x gap-5 overflow-x-auto pb-2">

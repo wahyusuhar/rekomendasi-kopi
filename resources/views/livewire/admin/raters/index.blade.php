@@ -1,6 +1,6 @@
 <div class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
-        <p class="text-sm text-muted">Barista atau pakar yang menilai profil sensori kopi dan kepentingan atribut tiap segmen.</p>
+        <p class="text-sm text-muted">Pakar yang menilai profil sensori kopi dan kepentingan atribut tiap segmen.</p>
         <x-button wire:click="create">
             <x-lucide-plus class="size-4" aria-hidden="true" />
             Tambah penilai
@@ -60,7 +60,7 @@
                     </div>
                     <div>
                         <x-label for="position">Jabatan</x-label>
-                        <x-input wire:model="position" placeholder="Barista, Head Barista, Q Grader" />
+                        <x-input wire:model="position" placeholder="Instruktur, Asesor, Q Grader" />
                         <x-input-error for="position" />
                     </div>
                     <div>

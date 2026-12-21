@@ -20,6 +20,8 @@ class PublicPagesTest extends TestCase
             ->assertSee('Judul Penelitian Uji')
             ->assertSeeText('Cari kopi yang pas dengan lidahmu')
             ->assertSee('Mulai kuesioner')
+            ->assertSee('dengan penilaian pakar')
+            ->assertDontSee('barista')
             ->assertSee('href="'.route('respondent.profile').'"', false)
             ->assertSee('href="'.route('respondent.resume').'"', false);
     }
@@ -43,7 +45,7 @@ class PublicPagesTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('2 kopi')
+            ->assertSee('2 kopi · profil rasa dinilai pakar')
             ->assertSeeInOrder(['Kopi Beranda', 'Asal Uji', 'Tubruk'])
             ->assertSeeInOrder(['Kopi Berfoto', 'Asal Lain', 'V60'])
             ->assertSee('src="'.asset('storage/coffees/uji.jpg').'"', false)

@@ -30,7 +30,9 @@ class RatersTest extends TestCase
             ->assertSee('<title>Penilai · Rekomendasi Kopi</title>', false)
             ->assertSee('Penilai 1')
             ->assertSee('<th>Instansi / Tempat Kerja</th>', false)
-            ->assertDontSee('Kedai');
+            ->assertDontSee('Kedai')
+            ->assertSee('Pakar yang menilai profil sensori kopi')
+            ->assertDontSee('Barista atau pakar');
     }
 
     public function test_shop_field_is_labelled_as_institution(): void
